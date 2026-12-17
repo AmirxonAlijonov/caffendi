@@ -134,7 +134,7 @@ async function checkKvStatus() {
                 : 'ℹ️ KV ulanmagan — ma\'lumotlar shu kompyuterdagi fayllarda saqlanadi (bu kompyuterda normal).';
         } else if (d.ok) {
             el.style.color = '#27ae60';
-            el.textContent = `✅ KV ishlayapti (${d.ms} ms). Buyurtmalar: ${d.ordersCount} ta (${d.ordersKB} KB), menyu: ${d.menuKB} KB.`;
+            el.textContent = `✅ KV ishlayapti (${d.ms} ms). Buyurtmalar: ${d.ordersCount} ta (${d.ordersKB} KB), menu: ${d.menuKB} KB.`;
         } else {
             el.style.color = '#e74c3c';
             el.textContent = '❌ KV ishlamayapti: ' + (d.hint || d.message || 'noma\'lum xato') + (d.hint && d.message ? ' (texnik: ' + d.message + ')' : '');
@@ -437,7 +437,7 @@ async function loadMenuPage() {
         loadMenuItems(currentCategory);
     } catch (error) {
         console.error('Menu yuklash xatosi:', error);
-        showToast('Menyu yuklashda xatolik: ' + error.message, 'error');
+        showToast('Menu yuklashda xatolik: ' + error.message, 'error');
     }
 }
 
@@ -689,7 +689,7 @@ async function saveItem() {
         menuData = await apiRequest('/api/admin/menu');
         loadMenuItems(category);
         loadDashboard();
-        // Saytdagi menyu o'zi yangilanadi (sahifa qayta ochilganda yoki ~1 daqiqada) — adminni chiqarib yuborish shart emas.
+        // Saytdagi menu o'zi yangilanadi (sahifa qayta ochilganda yoki ~1 daqiqada) — adminni chiqarib yuborish shart emas.
     } catch (error) {
         showToast('Xatolik: ' + error.message, 'error');
     }
@@ -715,7 +715,7 @@ async function deleteItem(itemId) {
         menuData = await apiRequest('/api/admin/menu');
         loadMenuItems(item?.category || currentCategory);
         loadDashboard();
-        // Saytdagi menyu o'zi yangilanadi (sahifa qayta ochilganda yoki ~1 daqiqada) — adminni chiqarib yuborish shart emas.
+        // Saytdagi menu o'zi yangilanadi (sahifa qayta ochilganda yoki ~1 daqiqada) — adminni chiqarib yuborish shart emas.
     } catch (error) {
         showToast('Xatolik: ' + error.message, 'error');
     }
@@ -823,7 +823,7 @@ function editCategory(categoryId) {
 }
 
 async function deleteCategory(categoryId) {
-    if (!confirm('Haqiqatan ham bu kategoriyani o\'chirmoqchimisiz? Bunga tegishli barcha mahsulotlar ham o\'chiriladi va saytdagi menyudan yo\'qoladi!')) {
+    if (!confirm('Haqiqatan ham bu kategoriyani o\'chirmoqchimisiz? Bunga tegishli barcha mahsulotlar ham o\'chiriladi va saytdagi menudan yo\'qoladi!')) {
         return;
     }
     

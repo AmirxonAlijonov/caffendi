@@ -47,7 +47,7 @@ function fallbackImageFor(title, category) {
 }
 function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
 
-// Mavjud bo'lmagan (available:false) mahsulotlarni menyudan olib tashlash
+// Mavjud bo'lmagan (available:false) mahsulotlarni menudan olib tashlash
 function normalizeMenuItems(items) {
     const out = {};
     for (const cat in items) {
@@ -406,7 +406,7 @@ const defaultFoodData = {
      ]
 };
 
-// ==================== MENYU MA'LUMOTLARINI API DAN YUKLASH ====================
+// ==================== MENU MA'LUMOTLARINI API DAN YUKLASH ====================
 
 async function loadMenuData() {
     try {
@@ -422,12 +422,12 @@ async function loadMenuData() {
             foodData = normalizeMenuItems(data);
             menuCategories = defaultCategories;
         } else {
-            throw new Error('menyu formati noto\'g\'ri');
+            throw new Error('menu formati noto\'g\'ri');
         }
         menuLoaded = true;
     } catch (error) {
         console.error('❌ Menu yuklash xatosi:', error);
-        // Ilgari muvaffaqiyatli yuklangan menyu bo'lsa, uni saqlab qolamiz (vaqtinchalik aloqa uzilishi)
+        // Ilgari muvaffaqiyatli yuklangan menu bo'lsa, uni saqlab qolamiz (vaqtinchalik aloqa uzilishi)
         if (!menuLoaded) {
             foodData = defaultFoodData;
             menuCategories = defaultCategories;
@@ -437,7 +437,7 @@ async function loadMenuData() {
     if (menuLoaded) pruneCart();
 }
 
-// Admin menyudan o'chirgan yoki "mavjud emas" qilgan mahsulotlar savatdan ham olib tashlanadi
+// Admin menudan o'chirgan yoki "mavjud emas" qilgan mahsulotlar savatdan ham olib tashlanadi
 function pruneCart() {
     if (typeof cart === 'undefined' || !Array.isArray(cart) || cart.length === 0) return;
     const alive = new Set();
@@ -448,11 +448,11 @@ function pruneCart() {
         saveCart();
         updateCartBadge();
         if (typeof renderCartItems === 'function') renderCartItems();
-        showNotification("Ba'zi mahsulotlar menyudan olib tashlangani uchun savatdan chiqarildi");
+        showNotification("Ba'zi mahsulotlar menudan olib tashlangani uchun savatdan chiqarildi");
     }
 }
 
-// ==================== MENYUNI DINAMIK CHIZISH ====================
+// ==================== MENUNI DINAMIK CHIZISH ====================
 const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22sans-serif%22 font-size=%2216%22%3ERasm yuklanmadi%3C/text%3E%3C/svg%3E";
 
 function categoryTitle(cat) {
@@ -467,7 +467,7 @@ function categoryFallbackImage(cat) {
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 
-// Kategoriya kartalari va sahifalari menyu ma'lumotidan (admin panel) dinamik yaratiladi:
+// Kategoriya kartalari va sahifalari menu ma'lumotidan (admin panel) dinamik yaratiladi:
 // qo'shilgan kategoriya paydo bo'ladi, o'chirilgan yo'qoladi, bo'sh kategoriya yashiriladi.
 function renderMenu() {
     if (!foodData) return;
@@ -496,7 +496,7 @@ function renderMenu() {
                         <h2>${title}</h2>
                     </div>
                 </div>`;
-    }).join('') : '<p style="text-align:center;color:#888;padding:30px;grid-column:1/-1;">Hozircha menyu bo\'sh</p>';
+    }).join('') : '<p style="text-align:center;color:#888;padding:30px;grid-column:1/-1;">Hozircha menu bo\'sh</p>';
 
     pagesBox.innerHTML = ids.map(id => {
         const cat = menuCategories[id];
@@ -1598,7 +1598,7 @@ function setModalDesc(text) {
 function renderFooter() {
     const el = document.getElementById('siteFooter');
     if (!el) return;
-    el.innerHTML = '<div class="footer-name">☕ Caffendi<small>Menyu va onlayn buyurtma</small></div>' +
+    el.innerHTML = '<div class="footer-name">☕ Caffendi<small>Menu va onlayn buyurtma</small></div>' +
         '<div class="footer-copy">© ' + new Date().getFullYear() + ' Caffendi</div>';
 }
 
@@ -1732,6 +1732,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (q) q.addEventListener('input', updateModalPrice);
 })();
 
-// Admin panelda menyu o'zgarganda (qo'shish/o'chirish/tahrirlash) sayt qayta yuklanmasdan yangilansin
+// Admin panelda menu o'zgarganda (qo'shish/o'chirish/tahrirlash) sayt qayta yuklanmasdan yangilansin
 setInterval(() => { if (!document.hidden && navigator.onLine) loadMenuData(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadMenuData(); });

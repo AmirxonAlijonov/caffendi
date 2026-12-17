@@ -1,7 +1,7 @@
 {
-    "name": "Caffendi Menyusi",
-    "short_name": "Menyu",
-    "description": "Caffendi - Online menyu",
+    "name": "Caffendi Menusi",
+    "short_name": "Menu",
+    "description": "Caffendi - Online menu",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#1a1a2e",

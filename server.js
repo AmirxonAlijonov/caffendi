@@ -1,6 +1,6 @@
 /**
  * Caffendi Menu Server
- * Kafe menyusi va onlayn buyurtma: buyurtmalar faqat admin panelga tushadi.
+ * Kafe menusi va onlayn buyurtma: buyurtmalar faqat admin panelga tushadi.
  *
  * O'rnatish uchun:
  * 1. Terminalda yozing: npm install
@@ -95,7 +95,7 @@ app.use((req, res, next) => {
 const storage = require('./storage');
 const phoneUtil = require('./phone');
 
-// ---- Menyu ma'lumotlarini izchil holatga keltirish ----
+// ---- Menu ma'lumotlarini izchil holatga keltirish ----
 // Narx matni (price) mijoz ko'radigan asosiy qiymat. Undan priceValue va og'irlik narxi (pricePerGram)
 // hosil qilinadi — shunda admin narxni o'zgartirsa ham, sayt ko'rsatgan narx va hisoblangan narx bir xil bo'ladi.
 // (Ilgari "Jiz" narxi 280,000 ko'rinib, hisob 260 so'm/gramm bo'yicha ketardi.)
@@ -136,8 +136,8 @@ let menuData = { categories: {}, items: {} };
 let ordersData = [];
 let settingsData = { adminPasswordHash: null, passwordChangedAt: null };
 
-// ---- Yangi standart mahsulotlarni (menu.json) KV'dagi menyuga qo'shish ----
-// Vercel'da jonli menyu KV'da turadi, shuning uchun menu.json'ga qo'shilgan yangi taomlar o'z-o'zidan ko'rinmaydi.
+// ---- Yangi standart mahsulotlarni (menu.json) KV'dagi menuga qo'shish ----
+// Vercel'da jonli menu KV'da turadi, shuning uchun menu.json'ga qo'shilgan yangi taomlar o'z-o'zidan ko'rinmaydi.
 // Yangi kategoriya/mahsulotga `since: N` belgisi qo'yiladi va menu.json'ning `seedVersion` i N ga ko'tariladi.
 // Bir marta qo'shiladi (id bo'yicha takrorlanmaydi); admin o'chirgan ESKI taomlar qaytmaydi, chunki
 // faqat `since` si KV'dagi appliedSeedVersion'dan katta bo'lganlar qo'shiladi.
@@ -181,12 +181,12 @@ function mergeSeedMenu(live, seed) {
 }
 
 async function applySeedUpdates() {
-    if (!storage.kvEnabled) return; // fayl rejimida menu.json o'zi jonli menyu
+    if (!storage.kvEnabled) return; // fayl rejimida menu.json o'zi jonli menu
     try {
         if (mergeSeedMenu(menuData, storage.loadBundledMenu())) {
             normalizeMenuData(menuData);
             await storage.saveMenuData(menuData);
-            console.log(`✅ Menyuga yangi standart mahsulotlar qo'shildi (seedVersion ${menuData.appliedSeedVersion})`);
+            console.log(`✅ Menuga yangi standart mahsulotlar qo'shildi (seedVersion ${menuData.appliedSeedVersion})`);
         }
     } catch (e) {
         console.error('⚠️ Yangi mahsulotlarni qo\'shib bo\'lmadi (keyingi so\'rovda qayta uriniladi):', e.message);
@@ -208,12 +208,12 @@ function withTimeout(promise, ms, label) {
 }
 
 // Ma'lumotlarni startda yuklash. Har bir API so'rovi shu va'daning tugashini kutadi,
-// shuning uchun server endi ishga tushayotgan paytda kelgan so'rov bo'sh menyu ko'rmaydi.
+// shuning uchun server endi ishga tushayotgan paytda kelgan so'rov bo'sh menu ko'rmaydi.
 const initPromise = (async () => {
     const kvOn = storage.kvEnabled;
     // KV yoqilgan bo'lsa: faqat KV dan MUVAFFAQIYATLI o'qilgan ma'lumot asosiy hisoblanadi.
     // O'qib bo'lmasa, vaqtincha fayldagi nusxa ko'rsatiladi, lekin KV ga HECH NARSA yozilmaydi
-    // (aks holda admin o'zgartirgan menyu eski fayl ma'lumoti bilan almashib ketardi).
+    // (aks holda admin o'zgartirgan menu eski fayl ma'lumoti bilan almashib ketardi).
     const fromKv = (fn) => withTimeout(fn({ strict: true }), 6000, 'KV');
     try {
         menuData = normalizeMenuData(kvOn ? await fromKv(storage.loadMenuData) : await storage.loadMenuData());
@@ -224,7 +224,7 @@ const initPromise = (async () => {
         if (kvOn) {
             markKvDown();
             menuData = normalizeMenuData(storage.loadBundledMenu() || menuData);
-            console.warn('⚠️ KV dan o\'qib bo\'lmadi: vaqtincha fayldagi menyu ko\'rsatiladi, KV ga hech narsa yozilmaydi.');
+            console.warn('⚠️ KV dan o\'qib bo\'lmadi: vaqtincha fayldagi menu ko\'rsatiladi, KV ga hech narsa yozilmaydi.');
         }
     }
     try {
@@ -453,7 +453,7 @@ function asyncHandler(fn) {
 const MAX_ORDER_ITEMS = 50;
 const MAX_QTY = 99;
 
-// Menyudan mahsulotni ID bo'yicha topish
+// Menudan mahsulotni ID bo'yicha topish
 function findMenuItemById(id) {
     if (!id || !menuData || !menuData.items) return null;
     for (const category in menuData.items) {
@@ -473,7 +473,7 @@ function calcServiceFee(total) {
 
 /**
  * Buyurtma qatorini tekshirish va narxni SERVER tomonida hisoblash.
- * - itemId bo'lsa: narx menyudan olinadi (mijoz narxni o'zgartira olmaydi,
+ * - itemId bo'lsa: narx menudan olinadi (mijoz narxni o'zgartira olmaydi,
  *   admin narxni o'zgartirsa eski savat ham to'g'ri hisoblanadi).
  * - itemId bo'lmasa (eski mijoz / offline navbat): mijoz yuborgan narx ishlatiladi.
  * Qaytaradi: { ok:true, line } yoki { ok:false, error }
@@ -488,9 +488,9 @@ function buildOrderLine(raw) {
 
     const menuItem = findMenuItemById(raw.itemId);
     let product = String(raw.product || '').trim().slice(0, 120);
-    // Admin menyudan o'chirgan mahsulot (eski savatda qolgan bo'lishi mumkin) qabul qilinmaydi
+    // Admin menudan o'chirgan mahsulot (eski savatda qolgan bo'lishi mumkin) qabul qilinmaydi
     if (raw.itemId && !menuItem) {
-        return { ok: false, error: `"${product || 'Mahsulot'}" menyudan olib tashlangan. Savatni yangilang.` };
+        return { ok: false, error: `"${product || 'Mahsulot'}" menudan olib tashlangan. Savatni yangilang.` };
     }
     let unitPrice = 0;
     let variant = '';
@@ -719,7 +719,7 @@ app.get('/api/admin/kv-status', requireAdmin, asyncHandler(async (req, res) => {
 }));
 
 // ============================================
-// MENYU API (Public)
+// MENU API (Public)
 // ============================================
 
 // Get full menu

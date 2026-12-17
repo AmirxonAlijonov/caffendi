@@ -316,7 +316,7 @@ async function kvPing() {
     }
 }
 
-// Deploy bilan kelgan (fayldagi) standart menyu: KV'dagi menyuga yangi mahsulotlarni qo'shish uchun
+// Deploy bilan kelgan (fayldagi) standart menu: KV'dagi menuga yangi mahsulotlarni qo'shish uchun
 function loadBundledMenu() {
     return readFileJSON(menuDataPath, null);
 }

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
-    <title> Caffendi Menyusi</title>
+    <title> Caffendi Menusi</title>
     <script>
         // Register the updated service worker (v3). v3 uses network-first for /api/
         // and clears old caches on activate, so the public menu always shows fresh
@@ -41,7 +41,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Caffendi Menyu">
+    <meta name="apple-mobile-web-app-title" content="Caffendi Menu">
     <link rel="apple-touch-icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%231a1a2e' width='180' height='180' rx='30'/><text x='90' y='130' font-size='100' text-anchor='middle'>🍴</text></svg>">
 </head>
@@ -50,7 +50,7 @@
     <div class="loader" id="loader">
         <div class="loader-content">
             <div class="loader-icon">🍴</div>
-            <h2>Restoran Menyu</h2>
+            <h2>Restoran Menu</h2>
             <div class="loader-spinner"></div>
         </div>
     </div>
@@ -60,7 +60,7 @@
     <div class="slider-wrapper active" id="mainPage">
         <div class="menu-container">
             <div class="logo">
-                <h1 class="menu-title">🍽️ Restoran Menyu</h1>
+                <h1 class="menu-title">🍽️ Restoran Menu</h1>
             </div>
             <section class="hero">
                 <span class="hero-badge">Caffendi</span>
@@ -72,11 +72,11 @@
                 </div>
                 <button type="button" class="hero-loc" onclick="openLocationModal()">📍 <span id="heroLocText">Joyni tanlang</span><b>O'zgartirish</b></button>
                 <a class="hero-cta" href="#categoryGrid"
-                    onclick="document.getElementById('menuSections').scrollIntoView({behavior:'smooth',block:'start'});return false;">Menyuni ko'rish ↓</a>
+                    onclick="document.getElementById('menuSections').scrollIntoView({behavior:'smooth',block:'start'});return false;">Menuni ko'rish ↓</a>
             </section>
-            <h3 class="section-head" id="menuSections">Menyu bo'limlari</h3>
+            <h3 class="section-head" id="menuSections">Menu bo'limlari</h3>
             <div class="category-grid" id="categoryGrid">
-                <p style="text-align:center;color:#888;padding:30px;grid-column:1/-1;">⏳ Menyu yuklanmoqda...</p>
+                <p style="text-align:center;color:#888;padding:30px;grid-column:1/-1;">⏳ Menu yuklanmoqda...</p>
             </div>
             <footer class="site-footer" id="siteFooter"></footer>
         </div>
@@ -197,7 +197,7 @@
             </div>
         </div>
     </div>
-    <script src="index.js?v=25"></script>
+    <script src="index.js?v=26"></script>
     <script>
         // Set decoding="async" on all images for better performance
         document.addEventListener('DOMContentLoaded', function () {

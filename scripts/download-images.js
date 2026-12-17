@@ -1,5 +1,5 @@
 /**
- * Menyudagi rasmlarni (imageSource havolalaridan) public/images/ papkasiga yuklab oladi
+ * Menudagi rasmlarni (imageSource havolalaridan) public/images/ papkasiga yuklab oladi
  * va data/menu.json dagi `image` maydonini mahalliy yo'lga o'zgartiradi.
  *
  * Ishlatish (internet kerak):   npm run images
