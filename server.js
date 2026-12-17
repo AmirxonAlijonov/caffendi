@@ -355,6 +355,14 @@ app.use('/api/admin', need('settings'));
 // KONFIGURATSIYA
 // ============================================
 
+// XAVFSIZLIK: parol kodda yozilmaydi. Faqat .env / Vercel environment dan olinadi.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+initPromise.then(() => {
+    if (!adminAuthConfigured()) {
+        console.warn('⚠️ Admin paroli sozlanmagan — .env ga ADMIN_PASSWORD=... qo\'shing (yoki data/settings.json).');
+    }
+});
+
 const ENV_SESSION_SECRET = process.env.SESSION_SECRET || '';
 const RANDOM_SECRET = crypto.randomBytes(32).toString('hex');
 
