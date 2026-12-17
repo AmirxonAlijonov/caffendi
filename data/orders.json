@@ -1,0 +1,60 @@
+[
+  {
+    "id": "order_1796714711259_ac4c002e",
+    "shortId": "002E",
+    "clientOrderId": "o-6a4d3be1-c15a-428b-98e7-ece6d11832fa",
+    "items": [
+      {
+        "itemId": "main2_1",
+        "product": "Jiz (1000 g)",
+        "quantity": 1,
+        "unitPrice": 280000,
+        "price": "280,000 so'm",
+        "lineTotal": 280000,
+        "verified": true
+      },
+      {
+        "itemId": "main2_4",
+        "product": "Vag'ori (1000 g)",
+        "quantity": 1,
+        "unitPrice": 280000,
+        "price": "280,000 so'm",
+        "lineTotal": 280000,
+        "verified": true
+      },
+      {
+        "itemId": "main2_6",
+        "product": "Mol Go'shtli Barbekyu (1000 g)",
+        "quantity": 1,
+        "unitPrice": 280000,
+        "price": "280,000 so'm",
+        "lineTotal": 280000,
+        "verified": true
+      },
+      {
+        "itemId": "main2_11",
+        "product": "Mol Go'shtli Qozon Kabob (1000 g)",
+        "quantity": 1,
+        "unitPrice": 280000,
+        "price": "280,000 so'm",
+        "lineTotal": 280000,
+        "verified": true
+      }
+    ],
+    "tableNumber": "4",
+    "kabinaNumber": null,
+    "tabchaNumber": null,
+    "divanNumber": null,
+    "address": null,
+    "comment": null,
+    "totalAmount": 1120000,
+    "serviceFee": 90000,
+    "finalTotal": 1210000,
+    "status": "pending",
+    "telegramSent": true,
+    "timestamp": "2026-12-08T07:25:11.259Z",
+    "createdAt": "2026-12-08T07:25:11.259Z",
+    "telegramError": null,
+    "updatedAt": "2026-12-08T07:25:11.825Z"
+  }
+]
