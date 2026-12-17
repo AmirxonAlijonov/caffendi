@@ -348,6 +348,9 @@ function showPage(pageName) {
         case 'locations':
             loadLocationsPage();
             break;
+        case 'stats':
+            if (typeof loadStatsPage === 'function') loadStatsPage();
+            break;
         case 'settings':
             loadPasswordInfo();
             break;

@@ -608,6 +608,43 @@
             justify-content: center;
             font-size: 24px;
         }
+
+        /* ---------- Statistika ---------- */
+        .st-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .st-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--input-bg); }
+        .st-seg button { background: transparent; border: 0; color: var(--text-secondary); padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+        .st-seg button + button { border-left: 1px solid var(--border); }
+        .st-seg button.active { background: var(--accent); color: #fff; }
+        .st-seg button:focus-visible, .st-toolbar .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .st-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .st-hero-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+        .st-hero-k { color: var(--text-secondary); font-size: 13px; margin-bottom: 8px; }
+        .st-hero-v { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; overflow-wrap: anywhere; }
+        .st-hero-s { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+        .st-kpis { margin-bottom: 20px; }
+        .st-delta { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+        .st-delta.up { color: #4cd48a; }
+        .st-delta.down { color: #ff7b6b; }
+        .st-block { margin-bottom: 20px; min-width: 0; }
+        .st-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+        .st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+        .st-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 14px; }
+        .st-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+        .st-val { font-weight: 600; white-space: nowrap; }
+        .st-bar { height: 8px; background: var(--input-bg); border-radius: 4px; overflow: hidden; }
+        .st-bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+        .st-sub { color: var(--text-secondary); font-size: 12px; margin-top: 5px; }
+        .st-note { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+        .st-empty { color: var(--text-secondary); padding: 8px 0; }
+        .st-empty.big { text-align: center; padding: 36px 12px; }
+        .st-cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; align-items: end; }
+        .st-col { display: flex; flex-direction: column; min-width: 0; }
+        .st-col-plot { height: 170px; display: flex; align-items: flex-end; }
+        .st-col-bar { display: block; width: 100%; background: #5b6ee1; border-radius: 3px 3px 0 0; min-height: 0; }
+        .st-col-bar.hot { background: var(--accent); }
+        .st-col:hover .st-col-bar { filter: brightness(1.25); }
+        .st-col-label { height: 18px; margin-top: 6px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: visible; text-align: center; }
+        @media (max-width: 640px) { .st-hero-v { font-size: 19px; } .st-col-plot { height: 130px; } }
     </style>
 </head>
 <body>
@@ -642,6 +679,7 @@
                 <li><a href="#" class="nav-link" data-page="categories"><span class="icon">📁</span> Kategoriyalar</a></li>
                 <li><a href="#" class="nav-link" data-page="locations"><span class="icon">📍</span> Joylashuv</a></li>
                 <li><a href="#" class="nav-link" data-page="orders"><span class="icon">📦</span> Buyurtmalar</a></li>
+                <li><a href="#" class="nav-link" data-page="stats"><span class="icon">📈</span> Statistika</a></li>
                 <li><a href="#" class="nav-link" data-page="settings"><span class="icon">⚙️</span> Sozlamalar</a></li>
             </ul>
         </aside>
@@ -801,6 +839,22 @@
             </div>
 
             <!-- Settings Page -->
+            <div class="page-content hidden" id="statsPage">
+                <div class="page-header">
+                    <h1>📈 Statistika</h1>
+                    <div class="st-toolbar">
+                        <div class="st-seg" id="statsRange">
+                            <button type="button" data-range="today" onclick="setStatsRange('today')">Bugun</button>
+                            <button type="button" data-range="7" onclick="setStatsRange('7')">7 kun</button>
+                            <button type="button" data-range="30" class="active" onclick="setStatsRange('30')">30 kun</button>
+                            <button type="button" data-range="all" onclick="setStatsRange('all')">Hammasi</button>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="loadStatsPage(true)">🔄 Yangilash</button>
+                    </div>
+                </div>
+                <div id="statsBody"></div>
+            </div>
+
             <div class="page-content hidden" id="settingsPage">
                 <div class="page-header">
                     <h1>Sozlamalar</h1>
@@ -962,6 +1016,7 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="admin.js?v=6"></script>
+    <script src="admin.js?v=7"></script>
+    <script src="admin-stats.js?v=1"></script>
 </body>
 </html>
