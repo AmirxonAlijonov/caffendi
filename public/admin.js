@@ -803,7 +803,7 @@ async function saveCategory() {
         } else {
             await apiRequest('/api/admin/categories', {
                 method: 'POST',
-                body: JSON.stringify({ id: name.toLowerCase().replace(/\s+/g, '_'), name, icon })
+                body: JSON.stringify({ name, icon })
             });
             showToast('✅ Yangi kategoriya qo\'shildi!');
         }

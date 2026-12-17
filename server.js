@@ -93,6 +93,7 @@ app.use((req, res, next) => {
 // MA'LUMOTLARNI YUKLASH (Vercel KV + fayl fallback)
 // ============================================
 const storage = require('./storage');
+const { slugifyCategoryName, syncCategoryIds } = require('./menu-utils');
 const phoneUtil = require('./phone');
 
 // ---- Menu ma'lumotlarini izchil holatga keltirish ----
@@ -125,7 +126,9 @@ function normalizeMenuItem(item) {
     return item;
 }
 
+let categoryIdsMigrated = false;
 function normalizeMenuData(data) {
+    if (data && syncCategoryIds(data)) categoryIdsMigrated = true; // kategoriya ID = kategoriya nomi
     if (data && data.items) {
         Object.values(data.items).forEach(list => (Array.isArray(list) ? list : []).forEach(normalizeMenuItem));
     }
@@ -217,7 +220,17 @@ const initPromise = (async () => {
     const fromKv = (fn) => withTimeout(fn({ strict: true }), 6000, 'KV');
     try {
         menuData = normalizeMenuData(kvOn ? await fromKv(storage.loadMenuData) : await storage.loadMenuData());
+        if (kvOn && categoryIdsMigrated) {
+            // ID lar nomga moslanganda standart (seed) kategoriyalar qayta qo'shilib ketmasligi uchun versiyani hisobga olamiz
+            const seedVer = Number((storage.loadBundledMenu() || {}).seedVersion) || 0;
+            menuData.appliedSeedVersion = Math.max(Number(menuData.appliedSeedVersion) || 0, seedVer);
+        }
         if (kvOn) await applySeedUpdates();
+        if (kvOn && categoryIdsMigrated) {
+            categoryIdsMigrated = false;
+            await storage.saveMenuData(menuData);
+            console.log('✅ Kategoriya ID lari nomiga moslandi va KV ga saqlandi');
+        }
         console.log('✅ Menu data loaded');
     } catch (e) {
         console.error('❌ Menu load xatosi:', e.message);
@@ -999,14 +1012,13 @@ app.get('/api/admin/categories', requireAdmin, (req, res) => {
 
 // Create new category
 app.post('/api/admin/categories', requireAdmin, asyncHandler(async (req, res) => {
-    const { id, name, icon } = req.body;
+    const { name, icon } = req.body;
     
-    if (!id || !name) {
-        return res.status(400).json({ error: 'Kategoriya ID va nomi majburiy' });
+    if (!name || !String(name).trim()) {
+        return res.status(400).json({ error: 'Kategoriya nomi majburiy' });
     }
-    if (!/^[A-Za-z0-9_-]{1,40}$/.test(String(id))) {
-        return res.status(400).json({ error: 'Kategoriya ID faqat lotin harflari, raqam, _ va - dan iborat bo\'lishi kerak (maks. 40 ta)' });
-    }
+    // ID nomdan avtomatik hosil qilinadi (lotin harflari, raqam, _). Nomda lotin harf bo'lmasa (masalan faqat emoji) — tartib raqami
+    const id = slugifyCategoryName(name) || `kategoriya_${Date.now()}`;
     
     if (menuData.categories[id]) {
         return res.status(400).json({ error: 'Bu kategoriya allaqachon mavjud' });
@@ -1029,11 +1041,14 @@ app.put('/api/admin/categories/:id', requireAdmin, asyncHandler(async (req, res)
         return res.status(404).json({ error: 'Kategoriya topilmadi' });
     }
     
-    if (name) menuData.categories[categoryId].name = name;
-    if (icon) menuData.categories[categoryId].icon = icon;
+    const cat = menuData.categories[categoryId];
+    if (name) cat.name = name;
+    if (icon) cat.icon = icon;
+    if (name) syncCategoryIds(menuData); // nom o'zgarsa ID ham nomga moslanadi
+    const newId = Object.keys(menuData.categories).find(k => menuData.categories[k] === cat) || categoryId;
     
     await storage.saveMenuData(menuData);
-    res.json({ success: true, category: menuData.categories[categoryId] });
+    res.json({ success: true, category: { id: newId, ...cat } });
 }));
 
 // Delete category

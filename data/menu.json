@@ -1,6 +1,6 @@
 {
   "items": {
-    "salads": [
+    "salatlar": [
       {
         "id": "salad_1",
         "title": "Chiroqchi Salati",
@@ -51,7 +51,7 @@
         "imageSource": "https://tavsiyalar.uz/wp-content/uploads/2021/11/Sezar-salat.jpg"
       }
     ],
-    "mains1": [
+    "suyuq_ovqatlar": [
       {
         "id": "main1_1",
         "title": "Qaynatma Sho'rva",
@@ -152,7 +152,7 @@
         "since": 2
       }
     ],
-    "mains2": [
+    "asosiy_taomlar": [
       {
         "id": "main2_1",
         "title": "Jiz",
@@ -425,7 +425,7 @@
         "available": true
       }
     ],
-    "drinks": [
+    "ichimliklar": [
       {
         "id": "drink_1",
         "title": "Coca Cola",
@@ -686,7 +686,7 @@
         "available": true
       }
     ],
-    "extras": [
+    "qoshimcha": [
       {
         "id": "extras_non_katta",
         "title": "Katta non",
@@ -762,23 +762,23 @@
     ]
   },
   "categories": {
-    "salads": {
+    "salatlar": {
       "name": "🥗 Salatlar",
       "icon": "🥗"
     },
-    "mains1": {
+    "suyuq_ovqatlar": {
       "name": "🍲 Suyuq ovqatlar",
       "icon": "🍲"
     },
-    "mains2": {
+    "asosiy_taomlar": {
       "name": "🍖 Asosiy taomlar",
       "icon": "🍖"
     },
-    "drinks": {
+    "ichimliklar": {
       "name": "🥤 Ichimliklar",
       "icon": "🥤"
     },
-    "extras": {
+    "qoshimcha": {
       "name": "🍞 Qo'shimcha",
       "icon": "🍞",
       "since": 2
