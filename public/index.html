@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-brand="mocha">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
-    <title> Caffendi Menusi</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232a1b14'/><g fill='none' stroke='%23e9b872' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>">
+    <title>Caffendi — Menu</title>
     <script>
         // Register the updated service worker (v3). v3 uses network-first for /api/
         // and clears old caches on activate, so the public menu always shows fresh
@@ -24,53 +23,45 @@
     </script>
     <base href="/">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/premium.css?v=24">
+    <link rel="stylesheet" href="css/premium.css?v=25">
+    <link rel="stylesheet" href="css/caffendi.css?v=11">
     <style>.cart-bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,160%)}</style>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500"
-        imagesrcset="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500 500w, https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800 800w"
-        imagesizes="(max-width: 500px) 500px, 800px">
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500"
-        imagesrcset="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500 500w, https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800 800w"
-        imagesizes="(max-width: 500px) 500px, 800px">
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500"
-        imagesrcset="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500 500w, https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=800 800w"
-        imagesizes="(max-width: 500px) 500px, 800px">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/bricolage-latin.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#e94560">
+    <meta name="theme-color" content="#2a1b14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Caffendi Menu">
-    <link rel="apple-touch-icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%231a1a2e' width='180' height='180' rx='30'/><text x='90' y='130' font-size='100' text-anchor='middle'>🍴</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232a1b14'/><g fill='none' stroke='%23e9b872' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>">
 </head>
 
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cf-mark" viewBox="0 0 48 48"><path d="M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z"/><path d="M35 24h2.5a4.5 4.5 0 0 1 0 9H33"/><path d="M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7"/></symbol><symbol id="cf-pin" viewBox="0 0 48 48"><path d="M24 43s-13-12.2-13-22a13 13 0 0 1 26 0c0 9.8-13 22-13 22z"/><circle cx="24" cy="21" r="4.5"/></symbol><symbol id="cf-bag" viewBox="0 0 48 48"><path d="M10 16h28l-2.4 25H12.4z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/></symbol></svg>
     <div class="loader" id="loader">
         <div class="loader-content">
-            <div class="loader-icon">🍴</div>
-            <h2>Restoran Menu</h2>
+            <div class="loader-icon"><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg></div>
+            <h2>Caffendi</h2>
             <div class="loader-spinner"></div>
         </div>
     </div>
     <div class="site-logo" onclick="showMainPage()">
-        <span>🍴</span>
+        <span><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg></span>
     </div>
     <div class="slider-wrapper active" id="mainPage">
         <div class="menu-container">
             <div class="logo">
-                <h1 class="menu-title">🍽️ Restoran Menu</h1>
+                <h1 class="menu-title"><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg>Caffendi</h1>
             </div>
             <section class="hero">
-                <span class="hero-badge">Caffendi</span>
-                <h2 class="hero-title">Eng mazali taomlar — bir necha bosishda</h2>
-                <p class="hero-sub">Taomni tanlang, savatga qo'shing — buyurtma to'g'ridan-to'g'ri oshxonaga boradi.</p>
+                <h2 class="hero-title">Bugun nimadan boshlaymiz?</h2>
+                <p class="hero-sub">Menudan tanlang, savatga qo'shing. Buyurtmangiz to'g'ridan-to'g'ri oshxonaga boradi.</p>
                 <div class="hero-chips">
                     <span id="heroLocChip">📍 Joylashuvni tanlang yoki o'zingiz xizmat qiling</span>
-                    <span>🛒 Savatda narx oldindan ko'rinadi</span>
+                    <span>Savatda narx oldindan ko'rinadi</span>
                 </div>
-                <button type="button" class="hero-loc" onclick="openLocationModal()">📍 <span id="heroLocText">Joyni tanlang</span><b>O'zgartirish</b></button>
+                <button type="button" class="hero-loc" onclick="openLocationModal()"><svg class="cf-mark cf-pin" aria-hidden="true"><use href="#cf-pin"/></svg> <span id="heroLocText">Joyni tanlang</span><b>O'zgartirish</b></button>
                 <a class="hero-cta" href="#categoryGrid"
                     onclick="document.getElementById('menuSections').scrollIntoView({behavior:'smooth',block:'start'});return false;">Menuni ko'rish ↓</a>
             </section>
@@ -167,7 +158,7 @@
         </div>
     </div>
     <div class="cart-btn" id="cartBtn" onclick="toggleCart()">
-        <span class="cart-icon">🛒</span>
+        <span class="cart-icon"><svg class="cf-mark" aria-hidden="true"><use href="#cf-bag"/></svg></span>
         <span class="cart-badge" id="cartBadge">0</span>
     </div>
     <div class="cart-bar" id="cartBar" onclick="toggleCart()" role="button" aria-label="Savatni ochish">
@@ -182,7 +173,7 @@
                 <h2>🛒 Savatingiz</h2>
                 <button class="clear-btn" onclick="clearCart()">Tozalash</button>
             </div>
-            <button type="button" class="cart-loc" onclick="changeLocationFromCart()">📍 <span id="cartLocText">Joyni tanlang</span><b>O'zgartirish</b></button>
+            <button type="button" class="cart-loc" onclick="changeLocationFromCart()"><svg class="cf-mark cf-pin" aria-hidden="true"><use href="#cf-pin"/></svg> <span id="cartLocText">Joyni tanlang</span><b>O'zgartirish</b></button>
             <div class="cart-items" id="cartItems">
             </div>
             <div class="cart-total" id="cartTotalContainer" style="display: none;">
@@ -197,7 +188,7 @@
             </div>
         </div>
     </div>
-    <script src="index.js?v=26"></script>
+    <script src="index.js?v=27"></script>
     <script>
         // Set decoding="async" on all images for better performance
         document.addEventListener('DOMContentLoaded', function () {

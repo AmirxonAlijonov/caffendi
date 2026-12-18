@@ -1598,7 +1598,7 @@ function setModalDesc(text) {
 function renderFooter() {
     const el = document.getElementById('siteFooter');
     if (!el) return;
-    el.innerHTML = '<div class="footer-name">☕ Caffendi<small>Menu va onlayn buyurtma</small></div>' +
+    el.innerHTML = '<div class="footer-name"><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg>Caffendi</div>' +
         '<div class="footer-copy">© ' + new Date().getFullYear() + ' Caffendi</div>';
 }
 

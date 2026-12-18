@@ -36,11 +36,11 @@
     text-align: center;
     color: #fff;
     background:
-        radial-gradient(60% 90% at 12% 0%, rgba(230, 126, 34, .55) 0%, transparent 60%),
-        radial-gradient(55% 80% at 100% 100%, rgba(102, 126, 234, .55) 0%, transparent 60%),
+        radial-gradient(60% 90% at 12% 0%, rgb(var(--brand-rgb) / .55) 0%, transparent 60%),
+        radial-gradient(55% 80% at 100% 100%, rgb(var(--accent-rgb) / .55) 0%, transparent 60%),
         linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
     border: 0;
-    box-shadow: 0 24px 60px -20px rgba(20, 23, 43, .55);
+    box-shadow: 0 24px 60px -20px rgb(var(--ink-rgb) / .55);
     animation: heroIn .7s ease both;
 }
 .hero::after {
@@ -105,10 +105,10 @@
     color: #fff;
     text-decoration: none;
     background: linear-gradient(135deg, var(--brand), var(--brand-2));
-    box-shadow: 0 14px 30px -8px rgba(230, 126, 34, .7);
+    box-shadow: 0 14px 30px -8px rgb(var(--brand-rgb) / .7);
     transition: transform .25s ease, box-shadow .25s ease;
 }
-.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -8px rgba(230, 126, 34, .85); color: #fff; }
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -8px rgb(var(--brand-rgb) / .85); color: #fff; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ---- Bo'limlar sarlavhasi ---- */
@@ -122,17 +122,17 @@
     color: var(--ink);
     text-align: left;
 }
-.section-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #e6e8f0, transparent); }
+.section-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 
 /* ---- Kategoriya kartalari ---- */
 #categoryGrid { margin: 0 auto; gap: 22px; }
 #categoryGrid .category-card {
     height: 260px;
     border-radius: 24px;
-    box-shadow: 0 14px 34px -14px rgba(20, 23, 43, .35);
+    box-shadow: 0 14px 34px -14px rgb(var(--ink-rgb) / .35);
     transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
 }
-#categoryGrid .category-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -18px rgba(20, 23, 43, .45); }
+#categoryGrid .category-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -18px rgb(var(--ink-rgb) / .45); }
 #categoryGrid .category-card img { object-position: center top; }
 /* Rasm ichidagi tayyor yorliq ustini yopuvchi sarlavha paneli (ikki marta ko'rinmasligi uchun) */
 #categoryGrid .category-overlay {
@@ -141,7 +141,7 @@
     justify-content: center;
     min-height: 66px;
     padding: 10px 14px;
-    background: rgba(14, 17, 36, .96);
+    background: rgb(var(--ink-rgb) / .96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -165,11 +165,11 @@
     color: #fff;
     cursor: pointer;
     z-index: 900;
-    background: rgba(20, 23, 43, .92);
+    background: rgb(var(--ink-rgb) / .92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, .12);
-    box-shadow: 0 22px 50px -12px rgba(10, 12, 26, .65);
+    box-shadow: 0 22px 50px -12px rgb(var(--ink-rgb) / .65);
     transition: transform .45s cubic-bezier(.2, .9, .3, 1.15), opacity .3s ease, visibility .45s;
 }
 .cart-bar.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; }
@@ -213,7 +213,7 @@ body.has-cart-bar .category-page { padding-bottom: 120px; }
     text-align: center;
     color: rgba(255, 255, 255, .8);
     background:
-        radial-gradient(70% 120% at 0% 0%, rgba(230, 126, 34, .28) 0%, transparent 60%),
+        radial-gradient(70% 120% at 0% 0%, rgb(var(--brand-rgb) / .28) 0%, transparent 60%),
         linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
     border: 0;
     font-size: 14px;
@@ -259,29 +259,29 @@ body.has-cart-bar .category-page { padding-bottom: 120px; }
 /* ---- Joylashuv tanlash oynasi ---- */
 .loc-modal { max-width: 520px; width: calc(100% - 28px); max-height: 92vh; overflow-y: auto; padding: 26px 22px 22px; border-radius: 26px; text-align: center; position: relative; }
 .loc-title { margin: 0 0 6px; font-size: 22px; }
-.loc-sub { margin: 0 0 18px; font-size: 14px; color: #6b7280; }
+.loc-sub { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
 .loc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .loc-tile {
     display: flex; flex-direction: column; align-items: center; gap: 4px;
     padding: 14px 8px; border-radius: 16px; cursor: pointer; font-family: inherit;
-    color: #14172b; background: #f6f7fb; border: 2px solid transparent;
+    color: var(--ink); background: var(--bg); border: 2px solid transparent;
     transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.loc-tile:hover { transform: translateY(-2px); background: #eef0fa; }
+.loc-tile:hover { transform: translateY(-2px); background: var(--bg-2); }
 .loc-tile .loc-ico { font-size: 28px; line-height: 1; }
 .loc-tile .loc-name { font-weight: 600; font-size: 14px; }
-.loc-tile small { font-size: 12px; color: #6b7280; }
-.loc-tile.active { border-color: #e67e22; background: #fff6ec; box-shadow: 0 10px 24px -12px rgba(230, 126, 34, .7); }
+.loc-tile small { font-size: 12px; color: var(--muted); }
+.loc-tile.active { border-color: var(--brand); background: var(--tint); box-shadow: 0 10px 24px -12px rgb(var(--brand-rgb) / .7); }
 .loc-number { margin-top: 18px; text-align: left; }
 .loc-number label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #374151; }
-.loc-number input { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1.5px solid #d9dce8; font-family: inherit; }
-.loc-number input:focus { outline: none; border-color: #e67e22; }
+.loc-number input { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1.5px solid var(--line); font-family: inherit; }
+.loc-number input:focus { outline: none; border-color: var(--brand); }
 .loc-numbers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.loc-num { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #d9dce8; background: #fff; font-weight: 600; font-family: inherit; cursor: pointer; color: #14172b; }
-.loc-num.active { background: linear-gradient(135deg, #e67e22, #f39c12); border-color: transparent; color: #fff; }
+.loc-num { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-family: inherit; cursor: pointer; color: var(--ink); }
+.loc-num.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-color: transparent; color: #fff; }
 .loc-note { min-height: 18px; margin: 14px 0 0; font-size: 13px; color: #1f8a4c; }
 .loc-error { min-height: 18px; margin: 6px 0 0; font-size: 13px; color: #d63031; }
-.loc-modal .location-btn { width: 100%; margin-top: 10px; padding: 14px; border: 0; border-radius: 14px; font-size: 16px; font-weight: 600; color: #fff; cursor: pointer; background: linear-gradient(135deg, #e67e22, #f39c12); box-shadow: 0 12px 26px -10px rgba(230, 126, 34, .8); }
+.loc-modal .location-btn { width: 100%; margin-top: 10px; padding: 14px; border: 0; border-radius: 14px; font-size: 16px; font-weight: 600; color: #fff; cursor: pointer; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 12px 26px -10px rgb(var(--brand-rgb) / .8); }
 .loc-modal .close-btn { position: absolute; top: 12px; right: 14px; }
 
 /* Hero va savatdagi "joy" tugmasi */
@@ -292,9 +292,9 @@ body.has-cart-bar .category-page { padding-bottom: 120px; }
 .hero-loc { margin: 0 auto 18px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px dashed rgba(255, 255, 255, .45); }
 .hero-loc.is-set { border-style: solid; background: rgba(46, 204, 113, .18); border-color: rgba(46, 204, 113, .6); }
 .hero-loc b, .cart-loc b { margin-left: 4px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
-.cart-loc { width: 100%; justify-content: center; margin: 4px 0 14px; color: #14172b; background: #fff6ec; border: 1px dashed #e67e22; }
+.cart-loc { width: 100%; justify-content: center; margin: 4px 0 14px; color: var(--ink); background: var(--tint); border: 1px dashed var(--brand); }
 .cart-loc.is-set { background: #eefaf2; border: 1px solid #8fd6ab; }
-.cart-loc b { background: rgba(20, 23, 43, .08); }
+.cart-loc b { background: rgb(var(--ink-rgb) / .08); }
 
 /* Joylashuv oynasi: ixcham plitkalar va doim ko'rinadigan "Saqlash" */
 .loc-options { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -305,7 +305,7 @@ body.has-cart-bar .category-page { padding-bottom: 120px; }
 .loc-num { width: 38px; height: 38px; border-radius: 10px; }
 .loc-modal .location-btn { position: sticky; bottom: -22px; z-index: 2; margin-top: 14px; }
 .loc-modal { padding-bottom: 22px; }
-.loc-modal .location-btn { background: linear-gradient(135deg, #e67e22, #f39c12) !important; box-shadow: 0 12px 26px -10px rgba(230, 126, 34, .8) !important; color: #fff !important; }
+.loc-modal .location-btn { background: linear-gradient(135deg, var(--brand), var(--brand-2)) !important; box-shadow: 0 12px 26px -10px rgb(var(--brand-rgb) / .8) !important; color: #fff !important; }
 
 
 /* ===== Kategoriya sahifasi: mahsulotlar BUTUN ekranda ===== */
@@ -321,7 +321,7 @@ body .slider-wrapper.category-page.active {
     z-index: 50;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    background: #f6f7fb;
+    background: var(--bg);
     animation: catIn .35s ease both;
 }
 @keyframes catIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -332,7 +332,7 @@ body .slider-wrapper.category-page.active::before {
     height: 104px;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(#f6f7fb 62%, rgba(246, 247, 251, 0));
+    background: linear-gradient(var(--bg) 62%, rgba(246, 247, 251, 0));
 }
 body .slider-wrapper.category-page.active .menu-container {
     width: 100%;
@@ -356,8 +356,8 @@ body .slider-wrapper.category-page.active .mobile-cards-container {
     margin: 0 auto;
     padding: 0;
 }
-body .category-page .mobile-card { border-radius: 22px; box-shadow: 0 14px 34px -16px rgba(20, 23, 43, .35); }
-body .category-page .mobile-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -20px rgba(20, 23, 43, .45); }
+body .category-page .mobile-card { border-radius: 22px; box-shadow: 0 14px 34px -16px rgb(var(--ink-rgb) / .35); }
+body .category-page .mobile-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -20px rgb(var(--ink-rgb) / .45); }
 body .category-page .mobile-card img { height: 210px; }
 
 /* Orqaga tugmasi: yuqorida, logo yonida */
@@ -376,10 +376,10 @@ body .category-page .back-btn {
     font-size: 16px;
     border-radius: 30px;
     color: #fff;
-    background: #14172b;
-    box-shadow: 0 14px 30px -12px rgba(20, 23, 43, .6);
+    background: var(--ink);
+    box-shadow: 0 14px 30px -12px rgb(var(--ink-rgb) / .6);
 }
-body .category-page .back-btn:hover { transform: translateY(-2px); background: #1d2342; box-shadow: 0 18px 34px -12px rgba(20, 23, 43, .7); }
+body .category-page .back-btn:hover { transform: translateY(-2px); background: var(--ink-2); box-shadow: 0 18px 34px -12px rgb(var(--ink-rgb) / .7); }
 body .category-page .back-btn:active { transform: scale(.97); }
 
 @media (max-width: 640px) {
@@ -420,7 +420,7 @@ body .slider-wrapper.category-page.active .mobile-card .info {
     text-align: center;
     gap: 10px;
 }
-body .slider-wrapper.category-page.active .mobile-card .info h2 { margin: 0; text-align: center; color: #14172b; }
+body .slider-wrapper.category-page.active .mobile-card .info h2 { margin: 0; text-align: center; color: var(--ink); }
 body .slider-wrapper.category-page.active .mobile-card .info .price {
     display: block;
     width: 100%;
@@ -429,8 +429,8 @@ body .slider-wrapper.category-page.active .mobile-card .info .price {
     font-weight: 600;
     text-align: center;
     color: #fff;
-    background: linear-gradient(135deg, #e67e22, #f39c12);
-    box-shadow: 0 10px 20px -10px rgba(230, 126, 34, .8);
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow: 0 10px 20px -10px rgb(var(--brand-rgb) / .8);
 }
 
 /* Telefonda yuqori qator: logo, "Orqaga" va savat bir chiziqda */
@@ -498,7 +498,7 @@ body .slider-wrapper.category-page.active .mobile-card .info .price {
     flex: none;
     padding: 10px 22px calc(18px + env(safe-area-inset-bottom, 0px));
     background: #fff;
-    box-shadow: 0 -12px 22px -16px rgba(20, 23, 43, .35);
+    box-shadow: 0 -12px 22px -16px rgb(var(--ink-rgb) / .35);
 }
 .loc-modal .loc-footer .location-btn { position: static; width: 100%; margin: 0; }
 .loc-modal .close-btn { z-index: 3; }
@@ -512,8 +512,8 @@ body .slider-wrapper.category-page.active .mobile-card .info .price {
 /* ===== O'zi olib ketish: telefon raqami ===== */
 .loc-phone { margin-top: 16px; text-align: left; }
 .loc-phone label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #374151; }
-.loc-phone-row { display: flex; align-items: stretch; border: 1.5px solid #d9dce8; border-radius: 12px; overflow: hidden; background: #fff; }
-.loc-phone-row:focus-within { border-color: #e67e22; }
-.loc-phone-prefix { display: inline-flex; align-items: center; padding: 0 12px; font-weight: 600; color: #14172b; background: #f6f7fb; border-right: 1px solid #e5e7eb; }
+.loc-phone-row { display: flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.loc-phone-row:focus-within { border-color: var(--brand); }
+.loc-phone-prefix { display: inline-flex; align-items: center; padding: 0 12px; font-weight: 600; color: var(--ink); background: var(--bg); border-right: 1px solid #e5e7eb; }
 .loc-phone-row input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 13px 12px; font-size: 16px; font-family: inherit; letter-spacing: .5px; background: transparent; }
-.loc-phone-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: #6b7280; }
+.loc-phone-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }

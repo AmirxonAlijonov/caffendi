@@ -1,5 +1,11 @@
 # O'zgarishlar
 
+## Caffendi brend dizayni
+- Yangi `public/css/caffendi.css`: ranglar, shriftlar (Bricolage Grotesque + Manrope, loyiha ichida) va barcha asosiy ko'rinishlar.
+- Ranglarni almashtirish: `index.html` dagi `<html data-brand="mocha">` ni `berry` yoki `matcha` ga o'zgartiring.
+- Yangi logotip belgisi (finjon), yuklanish ekrani, hero, kategoriya va taom kartalari, savat va footer yangilandi.
+- Tashqi shrift va Unsplash so'rovlari olib tashlandi (tezroq yuklanadi).
+
 ## Telegram olib tashlandi
 - Buyurtmalar faqat admin panelga tushadi; bot, webhook, SMS va Telegram diagnostikasi o'chirildi.
 - Saytdagi "Bog'lanish" bloki (telefon, Instagram, Telegram havolalari) olib tashlandi.

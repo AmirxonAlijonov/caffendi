@@ -1,8 +1,8 @@
                         // Service Worker - PWA uchun (cache-first strategiyasi)
-const CACHE_NAME = 'alsafar-menu-v26';
-const STATIC_CACHE = 'alsafar-static-v26';
-const IMAGE_CACHE = 'alsafar-images-v3';
-const API_CACHE = 'alsafar-api-cache-v5';
+const CACHE_NAME = 'caffendi-menu-v27';
+const STATIC_CACHE = 'caffendi-static-v27';
+const IMAGE_CACHE = 'caffendi-images-v4';
+const API_CACHE = 'caffendi-api-cache-v6';
 
 // Assets to cache immediately
 const staticAssets = [
@@ -11,6 +11,11 @@ const staticAssets = [
     '/index.js',
     '/css/style.css',
     '/css/premium.css',
+    '/css/caffendi.css',
+    '/fonts/bricolage-latin.woff2',
+    '/fonts/bricolage-latin-ext.woff2',
+    '/fonts/manrope-latin.woff2',
+    '/fonts/manrope-latin-ext.woff2',
     '/manifest.json',
     '/sw.js'
 ];

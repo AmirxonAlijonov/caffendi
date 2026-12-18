@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Caffendi — brend qatlami (style.css va premium.css dan KEYIN ulanadi)
+
+   Ranglarni almashtirish: index.html dagi  <html data-brand="mocha">  qiymatini
+   "mocha" | "berry" | "matcha" ga o'zgartiring yoki pastdagi :root tokenlarini tahrirlang.
+   ========================================================================== */
+
+/* ---------- Shriftlar (loyihaning o'zida, tashqi so'rovsiz) ---------- */
+@font-face {
+    font-family: 'Bricolage Grotesque Variable';
+    font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(../fonts/bricolage-latin-ext.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Bricolage Grotesque Variable';
+    font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(../fonts/bricolage-latin.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(../fonts/manrope-latin-ext.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(../fonts/manrope-latin.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Tokenlar: "mocha" (standart) ---------- */
+:root {
+    --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Manrope Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    --ink: #2a1b14;   --ink-rgb: 42 27 20;
+    --ink-2: #3b271c; --ink-2-rgb: 59 39 28;
+    --ink-3: #51362a; --ink-3-rgb: 81 54 42;
+
+    --bg: #f3eee7;    --bg-rgb: 243 238 231;
+    --bg-2: #eae2d7;
+    --surface: #fffdfa;
+    --tint: #fbefe0;
+    --line: #e4dacd;
+    --muted: #7a6a5e;
+
+    --accent: #b35f1c;   --accent-rgb: 179 95 28;
+    --accent-2: #8c4512;
+    --brand: #b35f1c;    --brand-rgb: 179 95 28;
+    --brand-2: #97500f;
+    --price: #8c4512;
+    --gold: #e9b872;
+}
+:root[data-brand="berry"] {
+    --ink: #2a1520; --ink-rgb: 42 21 32; --ink-2: #3c1e2d; --ink-2-rgb: 60 30 45; --ink-3: #512a3d; --ink-3-rgb: 81 42 61;
+    --bg: #f6eef0; --bg-rgb: 246 238 240; --bg-2: #ecdfe3; --tint: #fbe9ee; --line: #e8d6dc; --muted: #7c6670;
+    --accent: #b03a5b; --accent-rgb: 176 58 91; --accent-2: #8a2644;
+    --brand: #b03a5b; --brand-rgb: 176 58 91; --brand-2: #962f4d; --price: #8a2644; --gold: #f3b9c8;
+}
+:root[data-brand="matcha"] {
+    --ink: #1b2a21; --ink-rgb: 27 42 33; --ink-2: #263a2e; --ink-2-rgb: 38 58 46; --ink-3: #33503f; --ink-3-rgb: 51 80 63;
+    --bg: #eef1e8; --bg-rgb: 238 241 232; --bg-2: #e0e6d6; --tint: #e8f0da; --line: #d5dcc8; --muted: #66705f;
+    --accent: #4c7a34; --accent-rgb: 76 122 52; --accent-2: #355a22;
+    --brand: #4c7a34; --brand-rgb: 76 122 52; --brand-2: #3f6a2b; --price: #355a22; --gold: #d3e48f;
+}
+
+/* ---------- Umumiy ---------- */
+body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+body::before { display: none; }
+button, input, select, textarea { font-family: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -.01em; }
+img { background: var(--bg-2); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#mainPage .menu-container { background: transparent; box-shadow: none; text-align: left; }
+.menu-container { background: transparent; box-shadow: none; }
+
+/* ---------- Sahifa fonlari ---------- */
+body .slider-wrapper, body .slider-wrapper.active, body #mainPage { background: transparent; }
+body #mainPage { padding: 0; }
+@media (min-width: 1025px) { body #mainPage .menu-container { padding: 28px clamp(24px, 4vw, 56px) 56px; } }
+#mainPage .menu-container { max-width: none; width: 100%; margin: 0; }
+
+/* ---------- Belgi (logo) ---------- */
+.cf-mark { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.site-logo { background: var(--ink); color: var(--gold); box-shadow: 0 10px 24px -10px rgb(var(--ink-rgb) / .7); }
+.site-logo .cf-mark { width: 30px; height: 30px; }
+body:not(.in-category) .site-logo { display: none; } /* bosh sahifada so'z belgisi bor, logotip tugmasi faqat bo'limda kerak */
+.cf-pin { width: 1.15em; height: 1.15em; stroke-width: 2.6; }
+.cart-btn .cf-mark { width: 30px; height: 30px; color: #fff; stroke-width: 2.8; }
+.cart-btn .cart-icon { display: grid; place-items: center; }
+.site-logo:hover { box-shadow: 0 14px 28px -10px rgb(var(--ink-rgb) / .8); }
+
+/* ---------- Yuklanish ekrani ---------- */
+.loader { background: var(--ink); }
+.loader-content { display: grid; justify-items: center; gap: 6px; }
+.loader-icon { font-size: 0; color: var(--gold); margin: 0; animation: none; }
+.loader-icon .cf-mark { width: 84px; height: 84px; stroke-width: 2.4; }
+.loader-content h2 { font-family: var(--font-display); font-weight: 700; font-size: 34px; letter-spacing: -.02em; margin: 6px 0 22px; text-shadow: none; }
+.loader-spinner { border-color: rgb(255 255 255 / .16); border-top-color: var(--gold); width: 38px; height: 38px; border-width: 3px; }
+
+/* ---------- Yuqori qator: so'z belgisi ---------- */
+#mainPage .logo { margin: 0 auto 14px; }
+#mainPage .logo .menu-title {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 6px 0 0; padding: 0;
+    font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -.03em;
+    color: var(--ink); background: none; -webkit-text-fill-color: currentColor;
+}
+#mainPage .logo .menu-title .cf-mark { width: 34px; height: 34px; color: var(--accent); stroke-width: 2.6; }
+
+/* ---------- Hero ---------- */
+.hero {
+    text-align: left;
+    padding: clamp(28px, 5vw, 60px) clamp(22px, 4.6vw, 56px);
+    border-radius: 28px;
+    background: var(--ink);
+    box-shadow: 0 30px 60px -34px rgb(var(--ink-rgb) / .8);
+    animation: none;
+}
+.hero::after { display: none; }
+.hero::before {
+    /* Latte-art (yuqoridan ko'rinish) — ranglar tokenlardan olinadi */
+    content: ""; position: absolute; z-index: -1;
+    width: clamp(260px, 44vw, 520px); aspect-ratio: 1;
+    right: clamp(-120px, -8vw, -40px); bottom: clamp(-150px, -10vw, -70px);
+    background: var(--gold); opacity: .14;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='200' cy='200' r='190'/%3E%3Ccircle cx='200' cy='200' r='152'/%3E%3Ccircle cx='200' cy='200' r='114'/%3E%3Cpath d='M120 290Q200 240 280 290M132 258Q200 212 268 258M146 228Q200 186 254 228M160 200Q200 164 240 200M174 174Q200 146 226 174M200 118V312M200 118q-14-16-24-4M200 118q14-16 24-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='200' cy='200' r='190'/%3E%3Ccircle cx='200' cy='200' r='152'/%3E%3Ccircle cx='200' cy='200' r='114'/%3E%3Cpath d='M120 290Q200 240 280 290M132 258Q200 212 268 258M146 228Q200 186 254 228M160 200Q200 164 240 200M174 174Q200 146 226 174M200 118V312M200 118q-14-16-24-4M200 118q14-16 24-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+.hero-title {
+    margin: 0 0 14px; max-width: 14ch;
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(36px, 7.4vw, 68px); line-height: .98; letter-spacing: -.035em;
+    color: #fff;
+}
+.hero-sub { margin: 0 0 22px; max-width: 46ch; color: rgb(255 255 255 / .78); font-size: clamp(15px, 1.7vw, 17px); line-height: 1.6; }
+.hero-chips { justify-content: flex-start; margin: 0 0 22px; gap: 8px; }
+.hero-chips #heroLocChip { display: none; } /* joy holati pastdagi tugmada ko'rinadi */
+.hero-chips span { background: transparent; border: 1px solid rgb(255 255 255 / .2); color: rgb(255 255 255 / .82); backdrop-filter: none; font-size: 13px; }
+.hero-loc { margin: 0 0 20px; display: flex; width: fit-content; background: rgb(255 255 255 / .08); border: 1px dashed rgb(255 255 255 / .4); }
+.hero-loc.is-set { background: rgb(var(--brand-rgb) / .28); border: 1px solid var(--gold); }
+.hero-loc b { background: var(--gold); color: var(--ink); }
+.hero-cta {
+    padding: 15px 28px; font-weight: 700; color: var(--ink);
+    background: var(--gold); box-shadow: 0 16px 30px -14px rgb(0 0 0 / .6);
+}
+.hero-cta:hover { color: var(--ink); background: #fff; box-shadow: 0 20px 34px -14px rgb(0 0 0 / .7); }
+
+/* ---------- Bo'limlar sarlavhasi ---------- */
+.section-head { margin: 34px 0 16px; font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.section-head::after { background: var(--line); }
+
+/* ---------- Kategoriya kartalari ---------- */
+#categoryGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+#categoryGrid .category-card {
+    height: auto; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: none;
+}
+#categoryGrid .category-card:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -26px rgb(var(--ink-rgb) / .55); }
+#categoryGrid .category-card img { position: static; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; object-position: center; background: var(--bg-2); }
+#categoryGrid .category-overlay {
+    position: static; width: auto; min-height: 0; margin: 10px;
+    padding: 12px 12px 12px 18px; border-radius: 16px;
+    justify-content: space-between; gap: 12px; text-align: left;
+    background: var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+#categoryGrid .category-overlay h2 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; text-align: left; }
+#categoryGrid .category-overlay::after {
+    content: "→"; flex: none; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 17px; font-weight: 700;
+    color: var(--ink); background: var(--gold); transition: transform .25s ease;
+}
+#categoryGrid .category-card:hover .category-overlay::after { transform: translateX(3px); }
+
+/* ---------- Kategoriya sahifasi ---------- */
+body .slider-wrapper.category-page.active { background: var(--bg); }
+body .slider-wrapper.category-page.active::before { background: linear-gradient(var(--bg) 62%, rgb(var(--bg-rgb) / 0)); }
+body .category-page .menu-title {
+    text-align: left; max-width: 1320px; margin: 0 auto 24px;
+    font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em;
+    color: var(--ink); background: none; -webkit-text-fill-color: currentColor;
+}
+body .category-page .back-btn { font-family: var(--font-display); font-weight: 700; background: var(--ink); color: #fff; }
+body .category-page .back-btn:hover { background: var(--ink-2); }
+
+body .category-page .mobile-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: none; overflow: hidden;
+}
+body .category-page .mobile-card:hover { box-shadow: 0 26px 44px -28px rgb(var(--ink-rgb) / .55); }
+body .slider-wrapper.category-page.active .mobile-card .info { align-items: stretch; text-align: left; padding: 14px 14px 16px; }
+body .slider-wrapper.category-page.active .mobile-card .info h2 {
+    text-align: left; font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -.01em; color: var(--ink);
+}
+body .slider-wrapper.category-page.active .mobile-card .info .price {
+    background: var(--accent); box-shadow: none; color: #fff; font-weight: 700; letter-spacing: .1px;
+}
+body .slider-wrapper.category-page.active .mobile-card:hover .info .price { background: var(--accent-2); }
+
+/* ---------- Savat paneli ---------- */
+.cart-bar { background: rgb(var(--ink-rgb) / .94); }
+.cart-bar-count { background: var(--gold); color: var(--ink); }
+.cart-bar-cta { background: rgb(255 255 255 / .14); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    justify-items: start; text-align: left; margin-top: 48px;
+    background: var(--ink); border-radius: 28px; color: rgb(255 255 255 / .78);
+}
+.site-footer .footer-name { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: #fff; }
+.site-footer .footer-name .cf-mark { width: 36px; height: 36px; color: var(--gold); stroke-width: 2.6; }
+.site-footer .footer-name small { display: none; }
+.site-footer .footer-copy { color: rgb(255 255 255 / .5); border-top-color: rgb(255 255 255 / .12); }
+
+/* ---------- Oynalar ---------- */
+.cart-header h2::before { content: none; } /* sarlavhada 🛒 ikki marta chiqmasligi uchun */
+.cart-header { padding-right: 52px; } /* "Tozalash" yopish tugmasi bilan to'qnashmasin */
+.modal-content .modal-info h2, .modal-info h2 { color: var(--ink); }
+.modal-content .modal-info #modalDesc, .modal-info p { color: var(--muted); }
+.modal-info .modal-price { background: var(--tint); color: var(--price); border: 1px solid var(--line); box-shadow: none; }
+.modal-info .modal-price #modalPrice { color: var(--price); background: none; -webkit-text-fill-color: currentColor; }
+.modal-info .add-cart-btn, .add-cart-btn { background: var(--ink); color: #fff; box-shadow: 0 14px 26px -16px rgb(var(--ink-rgb) / .8); }
+.modal-info .add-cart-btn:hover, .add-cart-btn:hover { background: var(--ink-2); }
+.modal-info .order-btn, .order-btn { box-shadow: none; }
+body .add-cart-btn, body .modal-info .add-cart-btn { background: var(--ink) !important; color: #fff; box-shadow: 0 14px 26px -16px rgb(var(--ink-rgb) / .8); }
+body .add-cart-btn:hover { background: var(--ink-2) !important; box-shadow: 0 18px 30px -16px rgb(var(--ink-rgb) / .9); }
+.cart-badge { background: var(--gold); color: var(--ink); border-color: #fff; font-weight: 800; }
+.cart-item-info h3, .modal-content .input-group label, .modal-content .payment-type label { color: var(--ink); }
+.qty-btn, .qty-btn-small { background: var(--accent); }
+.size-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cart-header h2 { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+.cart-total .cart-total-final, .cart-total #cartDeliveryFee { color: var(--price); }
+.toast { background: var(--ink); }
+
+.modal-desc-title { color: var(--accent); letter-spacing: .6px; text-transform: none; font-size: 13px; }
+.loc-title, .cart-header h2, .modal-info h2 { font-family: var(--font-display); }
+
+@media (max-width: 640px) {
+    #mainPage .logo .menu-title { font-size: 23px; }
+    .hero { border-radius: 24px; }
+    #categoryGrid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .loader-icon { animation: none; } }
