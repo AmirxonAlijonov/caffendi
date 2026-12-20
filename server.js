@@ -751,6 +751,20 @@ function summarizeMenu(m) {
     return { categories: cats, total: cats.reduce((s, c) => s + c.count, 0) };
 }
 
+// src dagi bo'limlar va mahsulotlardan target da yo'qlarini qo'shadi (mavjudini o'zgartirmaydi/o'chirmaydi)
+function mergeMenuInto(target, src) {
+    let addedCats = 0, addedItems = 0;
+    for (const [cid, cat] of Object.entries(src.categories || {})) {
+        if (!target.categories[cid]) { target.categories[cid] = cat; addedCats++; }
+        if (!Array.isArray(target.items[cid])) target.items[cid] = [];
+        const have = new Set(target.items[cid].map(i => i.id));
+        for (const it of (src.items && src.items[cid]) || []) {
+            if (!have.has(it.id)) { target.items[cid].push(it); have.add(it.id); addedItems++; }
+        }
+    }
+    return { addedCats, addedItems };
+}
+
 app.get('/api/admin/legacy-menu', requireAdmin, asyncHandler(async (req, res) => {
     const legacy = await storage.peekLegacyMenu();
     if (!legacy) return res.json({ found: false });
@@ -764,16 +778,20 @@ app.post('/api/admin/legacy-menu/restore', requireAdmin, asyncHandler(async (req
     if (!legacy) return res.status(404).json({ error: "Eski bazada menyu topilmadi" });
     const src = JSON.parse(JSON.stringify(legacy));
     syncCategoryIds(src);
-    let addedCats = 0, addedItems = 0;
-    for (const [cid, cat] of Object.entries(src.categories || {})) {
-        if (!menuData.categories[cid]) { menuData.categories[cid] = cat; addedCats++; }
-        if (!Array.isArray(menuData.items[cid])) menuData.items[cid] = [];
-        const have = new Set(menuData.items[cid].map(i => i.id));
-        for (const it of (src.items && src.items[cid]) || []) {
-            if (!have.has(it.id)) { menuData.items[cid].push(it); have.add(it.id); addedItems++; }
-        }
-    }
+    const { addedCats, addedItems } = mergeMenuInto(menuData, src);
     await storage.saveMenuData(menuData);
+    res.json({ success: true, addedCats, addedItems });
+}));
+
+// Loyiha ichidagi tayyor menyu (data/menu.json) dan yo'q mahsulotlarni qo'shish.
+// Masalan: menyu faylda yangilangan, lekin bazada eski menyu turibdi.
+app.post('/api/admin/bundled-menu/merge', requireAdmin, asyncHandler(async (req, res) => {
+    const bundled = storage.loadBundledMenu();
+    if (!bundled || !bundled.categories) return res.status(404).json({ error: "Loyihada tayyor menyu (data/menu.json) topilmadi" });
+    const src = JSON.parse(JSON.stringify(bundled));
+    syncCategoryIds(src);
+    const { addedCats, addedItems } = mergeMenuInto(menuData, src);
+    if (addedCats || addedItems) await storage.saveMenuData(menuData);
     res.json({ success: true, addedCats, addedItems });
 }));
 

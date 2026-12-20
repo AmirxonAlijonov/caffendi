@@ -176,6 +176,21 @@ async function restoreLegacyMenu() {
     }
 }
 
+async function mergeBundledMenu() {
+    if (!confirm("Tayyor menyudagi yo'q mahsulotlar qo'shilsinmi? Mavjud narsalar o'zgarmaydi.")) return;
+    const el = document.getElementById('bundledInfo');
+    try {
+        const d = await apiRequest('/api/admin/bundled-menu/merge', { method: 'POST' });
+        el.textContent = d.addedItems || d.addedCats
+            ? `✅ Qo'shildi: ${d.addedCats} ta bo'lim va ${d.addedItems} ta mahsulot. Menyu bo'limini yangilab ko'ring.`
+            : "Hammasi allaqachon qo'shilgan, yangi narsa topilmadi.";
+        showToast(`Qo'shildi: ${d.addedCats} bo'lim, ${d.addedItems} mahsulot`);
+        if (typeof loadMenuPage === 'function') loadMenuPage();
+    } catch (e) {
+        showToast('Qo\'shib bo\'lmadi: ' + e.message, 'error');
+    }
+}
+
 function togglePw(inputId, btn) {
     const el = document.getElementById(inputId);
     const show = el.type === 'password';

@@ -1,32 +1,1226 @@
 {
   "categories": {
-    "shirinliklar": {
-      "name": "🍩 Shirinliklar",
-      "icon": "🍩"
+    "nonushta": {
+      "name": "🥪 Nonushta",
+      "icon": "🥪"
     },
-    "fast_food": {
-      "name": "🍔 Fast food",
-      "icon": "🍔"
+    "salatlar": {
+      "name": "🥗 Salatlar",
+      "icon": "🥗"
     },
     "asosiy_taomlar": {
       "name": "🍖 Asosiy taomlar",
       "icon": "🍖"
     },
-    "nonushta": {
-      "name": "🥪 Nonushta",
-      "icon": "🥪"
+    "garnirlar": {
+      "name": "🍟 Garnirlar",
+      "icon": "🍟"
+    },
+    "fast_food": {
+      "name": "🍔 Fast food",
+      "icon": "🍔"
+    },
+    "pitsalar": {
+      "name": "🍕 Pitsalar",
+      "icon": "🍕"
+    },
+    "shirinliklar": {
+      "name": "🍩 Shirinliklar",
+      "icon": "🍩"
+    },
+    "vaflilar": {
+      "name": "🧇 Vaflilar",
+      "icon": "🧇"
     },
     "cofelar": {
       "name": "☕ Cofelar",
       "icon": "☕"
+    },
+    "choylar": {
+      "name": "🍵 Choylar",
+      "icon": "🍵"
     }
   },
   "items": {
-    "shirinliklar": [],
-    "fast_food": [],
-    "asosiy_taomlar": [],
-    "nonushta": [],
-    "cofelar": []
+    "nonushta": [
+      {
+        "id": "non_1",
+        "title": "Angliyskiy",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_2",
+        "title": "Fransuzskiy",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_3",
+        "title": "Shakshuka",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_4",
+        "title": "Ovsyanka (bo'tqa)",
+        "description": "",
+        "price": "25,000 so'm",
+        "priceValue": 25000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_5",
+        "title": "Blinchi",
+        "description": "",
+        "price": "10,000 so'm",
+        "priceValue": 10000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_6",
+        "title": "Blinchi (fruktovyy)",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "non_7",
+        "title": "Blinchi spaneti",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "salatlar": [
+      {
+        "id": "sal_1",
+        "title": "Sezar",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_2",
+        "title": "Mujskoy",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_3",
+        "title": "Yaponskiy",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_4",
+        "title": "Tiya salat",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_5",
+        "title": "Achiq-chuchuk",
+        "description": "",
+        "price": "25,000 so'm",
+        "priceValue": 25000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_6",
+        "title": "Chiroqchi",
+        "description": "",
+        "price": "20,000 so'm",
+        "priceValue": 20000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_7",
+        "title": "Svejiy",
+        "description": "",
+        "price": "20,000 so'm",
+        "priceValue": 20000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_8",
+        "title": "Xrustyashki",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "sal_9",
+        "title": "Olivye",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "asosiy_taomlar": [
+      {
+        "id": "asosiy_1",
+        "title": "Tabaka (1 kg)",
+        "description": "",
+        "price": "55,000 so'm",
+        "priceValue": 55000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_2",
+        "title": "Jo'ja (0.8 kg)",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_3",
+        "title": "Ovoshnoy jiz (1 kg)",
+        "description": "",
+        "price": "280,000 so'm",
+        "priceValue": 280000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_4",
+        "title": "Sariyog'li jiz (1 kg)",
+        "description": "",
+        "price": "280,000 so'm",
+        "priceValue": 280000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_5",
+        "title": "Qanotcha mangal",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_6",
+        "title": "Tushonka",
+        "description": "",
+        "price": "55,000 so'm",
+        "priceValue": 55000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_7",
+        "title": "Chaxoxbili",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "asosiy_8",
+        "title": "Qo'ziqorinli go'sht",
+        "description": "",
+        "price": "0 so'm",
+        "priceValue": 0,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": false
+      },
+      {
+        "id": "asosiy_9",
+        "title": "Tovuqli qo'ziqorin",
+        "description": "",
+        "price": "0 so'm",
+        "priceValue": 0,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": false
+      },
+      {
+        "id": "asosiy_10",
+        "title": "Tovuqli soy",
+        "description": "",
+        "price": "0 so'm",
+        "priceValue": 0,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": false
+      }
+    ],
+    "garnirlar": [
+      {
+        "id": "gar_1",
+        "title": "Fri",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "gar_2",
+        "title": "Derevenskiy",
+        "description": "",
+        "price": "20,000 so'm",
+        "priceValue": 20000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "gar_3",
+        "title": "Ris",
+        "description": "",
+        "price": "10,000 so'm",
+        "priceValue": 10000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "gar_4",
+        "title": "Sosiska",
+        "description": "",
+        "price": "8,000 so'm",
+        "priceValue": 8000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "gar_5",
+        "title": "Tuxum",
+        "description": "",
+        "price": "5,000 so'm",
+        "priceValue": 5000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "fast_food": [
+      {
+        "id": "ff_1",
+        "title": "Lavash tandir (go'shtli)",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_2",
+        "title": "Lavash tandir (tovuqli)",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_3",
+        "title": "Donar (go'shtli)",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_4",
+        "title": "Donar (tovuqli)",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_5",
+        "title": "Xaggi (go'shtli)",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_6",
+        "title": "Gamburger",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_7",
+        "title": "Chizburger",
+        "description": "",
+        "price": "50,000 so'm",
+        "priceValue": 50000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_8",
+        "title": "Club sendvich",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_9",
+        "title": "Hot-dog",
+        "description": "",
+        "price": "20,000 so'm",
+        "priceValue": 20000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_10",
+        "title": "Arab kabob",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "ff_11",
+        "title": "Turk kabob",
+        "description": "",
+        "price": "50,000 so'm",
+        "priceValue": 50000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "pitsalar": [
+      {
+        "id": "pit_1",
+        "title": "Margarita",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 60000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 45000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_2",
+        "title": "Pipperoni",
+        "description": "",
+        "price": "80,000 so'm",
+        "priceValue": 80000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 80000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 60000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_3",
+        "title": "Tovuqli",
+        "description": "",
+        "price": "80,000 so'm",
+        "priceValue": 80000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 80000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 60000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_4",
+        "title": "Go'shtli",
+        "description": "",
+        "price": "90,000 so'm",
+        "priceValue": 90000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 90000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 70000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_5",
+        "title": "Kombo",
+        "description": "",
+        "price": "120,000 so'm",
+        "priceValue": 120000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 120000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 100000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_6",
+        "title": "Sezer",
+        "description": "",
+        "price": "65,000 so'm",
+        "priceValue": 65000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 65000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 55000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_7",
+        "title": "4 sezon",
+        "description": "",
+        "price": "100,000 so'm",
+        "priceValue": 100000,
+        "image": "",
+        "hasSizes": true,
+        "hasWeight": false,
+        "available": true,
+        "sizes": {
+          "Katta": {
+            "price": 100000,
+            "desc": "Katta"
+          },
+          "Kichik": {
+            "price": 80000,
+            "desc": "Kichik"
+          }
+        }
+      },
+      {
+        "id": "pit_8",
+        "title": "Hot-dog pitsa",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "pit_9",
+        "title": "Pide qaymoq + asalik",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "shirinliklar": [
+      {
+        "id": "shi_1",
+        "title": "San-Sebastian klassik",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_2",
+        "title": "San-Sebastian qulupnayli",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_3",
+        "title": "Matilda",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_4",
+        "title": "Rafaello",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_5",
+        "title": "Medovik",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_6",
+        "title": "Qulupnayli",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_7",
+        "title": "Fistashki",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_8",
+        "title": "Tiramisu",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_9",
+        "title": "Bounty",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_10",
+        "title": "Oreo",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_11",
+        "title": "Snickers",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_12",
+        "title": "Chizkeyk malina",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "shi_13",
+        "title": "Snow-keyk",
+        "description": "",
+        "price": "45,000 so'm",
+        "priceValue": 45000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "vaflilar": [
+      {
+        "id": "vaf_1",
+        "title": "Belgiskiy",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_2",
+        "title": "Belgiskiy miks",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_3",
+        "title": "Belgiskiy miks muzqaymoq",
+        "description": "",
+        "price": "70,000 so'm",
+        "priceValue": 70000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_4",
+        "title": "Belgiskiy kigs",
+        "description": "",
+        "price": "55,000 so'm",
+        "priceValue": 55000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_5",
+        "title": "Gonkongskiy",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_6",
+        "title": "Gonkongskiy miks",
+        "description": "",
+        "price": "60,000 so'm",
+        "priceValue": 60000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_7",
+        "title": "Gonkongskiy miks muzqaymoq",
+        "description": "",
+        "price": "70,000 so'm",
+        "priceValue": 70000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_8",
+        "title": "Gonkongskiy funduk",
+        "description": "",
+        "price": "80,000 so'm",
+        "priceValue": 80000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_9",
+        "title": "Gonkongskiy rol",
+        "description": "",
+        "price": "55,000 so'm",
+        "priceValue": 55000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "vaf_10",
+        "title": "Bubble",
+        "description": "",
+        "price": "55,000 so'm",
+        "priceValue": 55000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "cofelar": [
+      {
+        "id": "cof_1",
+        "title": "Kapuchino",
+        "description": "",
+        "price": "25,000 so'm",
+        "priceValue": 25000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_2",
+        "title": "Latte",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_3",
+        "title": "Americano",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_4",
+        "title": "Espresso",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_5",
+        "title": "Ristretto",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_6",
+        "title": "Flat white",
+        "description": "",
+        "price": "25,000 so'm",
+        "priceValue": 25000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_7",
+        "title": "3 in 1",
+        "description": "",
+        "price": "10,000 so'm",
+        "priceValue": 10000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cof_8",
+        "title": "Ays latte",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ],
+    "choylar": [
+      {
+        "id": "cho_1",
+        "title": "Istanbul",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_2",
+        "title": "Karamel",
+        "description": "",
+        "price": "20,000 so'm",
+        "priceValue": 20000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_3",
+        "title": "1001 kecha",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_4",
+        "title": "Avg'on",
+        "description": "",
+        "price": "10,000 so'm",
+        "priceValue": 10000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_5",
+        "title": "Jasmin",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_6",
+        "title": "Tinchlantiruvchi",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_7",
+        "title": "Malina",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_8",
+        "title": "Malina apelsin",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_9",
+        "title": "Klubnikali",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_10",
+        "title": "Limon",
+        "description": "",
+        "price": "15,000 so'm",
+        "priceValue": 15000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_11",
+        "title": "O'rmon mevalari",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_12",
+        "title": "Bordan",
+        "description": "",
+        "price": "40,000 so'm",
+        "priceValue": 40000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_13",
+        "title": "Bordan s/t",
+        "description": "",
+        "price": "5,000 so'm",
+        "priceValue": 5000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_14",
+        "title": "Karok s/t",
+        "description": "",
+        "price": "10,000 so'm",
+        "priceValue": 10000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_15",
+        "title": "Karok",
+        "description": "",
+        "price": "30,000 so'm",
+        "priceValue": 30000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_16",
+        "title": "Maro kond",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      },
+      {
+        "id": "cho_17",
+        "title": "Mango maraquyya",
+        "description": "",
+        "price": "35,000 so'm",
+        "priceValue": 35000,
+        "image": "",
+        "hasSizes": false,
+        "hasWeight": false,
+        "available": true
+      }
+    ]
   },
   "seedVersion": 4,
   "seedPatches": []
