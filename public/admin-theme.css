@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Admin panel — yangi dizayn qatlami (admin.html ichidagi uslubdan KEYIN ulanadi)
+   Yorug' ish maydoni + to'q yon panel. Brend ranglari faqat shu tokenlarda.
+   ========================================================================== */
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/bricolage-latin-ext.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/bricolage-latin.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope Variable'; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/manrope-latin-ext.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope Variable'; font-style: normal; font-display: swap; font-weight: 200 800;
+    src: url(fonts/manrope-latin.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+    --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+
+    /* brend (Caffendi) */
+    --ink: #2a1b14; --ink-2: #3b271c; --gold: #e9b872;
+    --brand: #b35f1c; --brand-2: #97500f; --brand-tint: #fbefe0;
+
+    /* eski o'zgaruvchilar yangi qiymatlar bilan (admin.html ichidagi barcha qoidalar shularga tayanadi) */
+    --primary: var(--ink); --secondary: var(--ink-2);
+    --accent: var(--brand); --accent-hover: var(--brand-2);
+    --success: #1f8a4c; --warning: #b7791f; --danger: #c0392b;
+    --text: #2a1b14; --text-secondary: #7a6a5e;
+    --bg: #f3eee7; --card-bg: #ffffff; --border: #e4dacd; --input-bg: #fffdfa;
+}
+
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.cf-mark { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Kirish sahifasi ---------- */
+.login-container { background: var(--ink); position: relative; overflow: hidden; }
+.login-container::before {
+    content: ""; position: absolute; width: 760px; aspect-ratio: 1; right: -220px; bottom: -260px;
+    background: var(--gold); opacity: .08;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='200' cy='200' r='190'/%3E%3Ccircle cx='200' cy='200' r='152'/%3E%3Ccircle cx='200' cy='200' r='114'/%3E%3Cpath d='M120 290Q200 240 280 290M132 258Q200 212 268 258M146 228Q200 186 254 228M160 200Q200 164 240 200M174 174Q200 146 226 174M200 118V312M200 118q-14-16-24-4M200 118q14-16 24-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='200' cy='200' r='190'/%3E%3Ccircle cx='200' cy='200' r='152'/%3E%3Ccircle cx='200' cy='200' r='114'/%3E%3Cpath d='M120 290Q200 240 280 290M132 258Q200 212 268 258M146 228Q200 186 254 228M160 200Q200 164 240 200M174 174Q200 146 226 174M200 118V312M200 118q-14-16-24-4M200 118q14-16 24-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.login-box { position: relative; background: var(--card-bg); border: 0; border-radius: 22px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6); }
+.login-box h1 { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 30px; color: var(--ink); }
+.login-box h1 .cf-mark { width: 34px; height: 34px; color: var(--brand); }
+.login-box .subtitle { color: var(--text-secondary); }
+
+/* ---------- Yon panel ---------- */
+.sidebar { background: var(--ink); border-right: 0; color: #fff; }
+.sidebar-header { border-bottom: 1px solid rgb(255 255 255 / .12); }
+.sidebar-header .logo { background: none; color: var(--gold); font-size: 0; width: auto; height: auto; box-shadow: none; }
+.sidebar-header .logo .cf-mark { width: 36px; height: 36px; }
+.sidebar-header h2 { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: #fff; }
+.nav-menu a { color: rgb(255 255 255 / .72); border-radius: 12px; border-left: 0; position: relative; font-weight: 600; }
+.nav-menu a:hover { background: rgb(255 255 255 / .08); color: #fff; }
+.nav-menu a.active { background: rgb(255 255 255 / .12); color: #fff; }
+.nav-menu a.active::before { content: ""; position: absolute; left: -20px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--gold); }
+.nav-menu a .icon { filter: saturate(.85); }
+
+/* ---------- Ish maydoni ---------- */
+.main-content { background: var(--bg); }
+.page-header h1 { font-size: clamp(26px, 3vw, 34px); color: var(--ink); }
+.card, .stat-card, .table-container { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 1px 0 rgb(42 27 20 / .04); }
+.card-header h2 { font-size: 21px; color: var(--ink); }
+.stat-card { border-left: 4px solid var(--brand); }
+.stat-card .stat-value { color: var(--ink); font-family: var(--font-display); font-weight: 800; }
+.stat-card .stat-label { color: var(--text-secondary); }
+.stat-card .stat-icon { filter: saturate(.8); }
+
+table th { color: var(--text-secondary); background: var(--input-bg); font-weight: 700; }
+table td, table th { border-bottom: 1px solid var(--border); }
+table tr:hover { background: var(--brand-tint); }
+
+/* ---------- Tugmalar ---------- */
+.btn { border-radius: 12px; font-weight: 700; font-family: inherit; }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: none; }
+.btn-primary:hover { background: var(--brand-2); }
+.btn-secondary { background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--brand-tint); border-color: var(--brand); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+
+/* ---------- Maydonlar ---------- */
+.form-group label { color: var(--ink); font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); border-radius: 12px; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(179 95 28 / .18); outline: 0; }
+#locRows input[type="text"] { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); }
+
+/* ---------- Belgilar (badge), tab, oynalar ---------- */
+.badge-success { background: rgb(31 138 76 / .12); color: #167240; }
+.badge-warning { background: rgb(183 121 31 / .14); color: #8a5a12; }
+.badge-danger { background: rgb(192 57 43 / .12); color: #a02d22; }
+.tabs { border-bottom-color: var(--border); }
+.tab { color: var(--text-secondary); }
+.tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+.modal-overlay { background: rgb(42 27 20 / .6); backdrop-filter: blur(3px); }
+.modal { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; }
+.modal-header, .modal-footer { border-color: var(--border); }
+.modal-header h2 { font-size: 22px; color: var(--ink); }
+.modal-close { color: var(--text-secondary); }
+.toast { border-radius: 14px; }
+.error-message { background: rgb(192 57 43 / .1); color: #a02d22; }
+.empty-state, .loading { color: var(--text-secondary); }
+.image-preview-placeholder { background: var(--input-bg); border-color: var(--border); color: var(--text-secondary); }
+#kvBanner { background: #fdf0e3 !important; border-color: #e0a15f !important; color: #7a4a12 !important; }
+
+@media (max-width: 900px) {
+    .sidebar { padding: 14px 16px; }
+    .nav-menu a.active::before { left: 0; top: auto; bottom: 0; height: 3px; width: auto; right: 0; border-radius: 3px 3px 0 0; }
+}
+
+    /* ---------- Statistika ---------- */
+    .st-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .st-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--input-bg); }
+    .st-seg button { background: transparent; border: 0; color: var(--text-secondary); padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+    .st-seg button + button { border-left: 1px solid var(--border); }
+    .st-seg button.active { background: var(--accent); color: #fff; }
+    .st-seg button:focus-visible, .st-toolbar .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .st-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .st-hero-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+    .st-hero-k { color: var(--text-secondary); font-size: 13px; margin-bottom: 8px; }
+    .st-hero-v { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; overflow-wrap: anywhere; }
+    .st-hero-s { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+    .st-kpis { margin-bottom: 20px; }
+    .st-delta { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+    .st-delta.up { color: #4cd48a; }
+    .st-delta.down { color: #ff7b6b; }
+    .st-block { margin-bottom: 20px; min-width: 0; }
+    .st-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+    .st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .st-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 14px; }
+    .st-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .st-val { font-weight: 600; white-space: nowrap; }
+    .st-bar { height: 8px; background: var(--input-bg); border-radius: 4px; overflow: hidden; }
+    .st-bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+    .st-sub { color: var(--text-secondary); font-size: 12px; margin-top: 5px; }
+    .st-note { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+    .st-empty { color: var(--text-secondary); padding: 8px 0; }
+    .st-empty.big { text-align: center; padding: 36px 12px; }
+    .st-cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; align-items: end; }
+    .st-col { display: flex; flex-direction: column; min-width: 0; }
+    .st-col-plot { height: 170px; display: flex; align-items: flex-end; }
+    .st-col-bar { display: block; width: 100%; background: #5b6ee1; border-radius: 3px 3px 0 0; min-height: 0; }
+    .st-col-bar.hot { background: var(--accent); }
+    .st-col:hover .st-col-bar { filter: brightness(1.25); }
+    .st-col-label { height: 18px; margin-top: 6px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: visible; text-align: center; }
+    @media (max-width: 640px) { .st-hero-v { font-size: 19px; } .st-col-plot { height: 130px; } }
+
+/* ---------- Statistika: yorug' fon uchun ranglar ---------- */
+.st-col-bar { background: var(--brand); opacity: .5; }
+.st-col-bar.hot { background: var(--brand); opacity: 1; }
+.st-col:hover .st-col-bar { opacity: .8; filter: none; }
+.st-delta.up { color: #167240; }
+.st-delta.down { color: #b3382c; }
+.st-hero-card { background: var(--card-bg); }
+.st-bar { background: var(--bg); }
+
+/* sarlavhalardagi tugmalar to'liq kenglikda cho'zilmasin */
+.page-header .btn, .card-header .btn, .st-toolbar .btn { width: auto; flex: none; }
+.page-header { gap: 16px; flex-wrap: wrap; }

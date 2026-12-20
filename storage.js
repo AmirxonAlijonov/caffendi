@@ -65,6 +65,15 @@ let kvEnabled = false;
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
+// ============================================
+// KALITLAR: har bir sayt o'z kalitlariga yozadi.
+// Bir xil Upstash bazasini bir nechta sayt (masalan Al-safar va Caffendi) ulashsa ham
+// menyu, buyurtmalar va sozlamalar aralashib ketmaydi.
+// Kerak bo'lsa Vercel'da KV_PREFIX o'zgaruvchisi bilan almashtirish mumkin (masalan: KV_PREFIX=mening-saytim:).
+// ============================================
+const KV_PREFIX = process.env.KV_PREFIX !== undefined ? process.env.KV_PREFIX : 'caffendi:';
+const KEY = { menu: KV_PREFIX + 'menu', orders: KV_PREFIX + 'orders', settings: KV_PREFIX + 'settings', health: KV_PREFIX + 'healthcheck' };
+
 if (KV_URL && KV_TOKEN) {
     try {
         // @vercel/kv eskirgan (deprecated) — o'rniga Upstash Redis (API bir xil: get/set)
@@ -185,7 +194,7 @@ function trimOrders(orders) {
 async function loadMenuData(opts) {
     if (kvEnabled) {
         try {
-            const data = await kvT(kv.get('menu'));
+            const data = await kvT(kv.get(KEY.menu));
             if (data) {
                 console.log('✅ Menu KV dan yuklandi');
                 return data;
@@ -193,7 +202,7 @@ async function loadMenuData(opts) {
             // KV bo'sh - boshlang'ich ma'lumotni KV ga yozamiz (seed).
             // Fayl lambda da bo'lmasa ham bundled default ishlatiladi.
             const fileData = readFileJSON(menuDataPath, defaultMenuData);
-            await kvT(kv.set('menu', fileData));
+            await kvT(kv.set(KEY.menu, fileData));
             console.log('✅ Menu boshlang\'ich ma\'lumotdan KV ga seed qilindi');
             return fileData;
         } catch (e) {
@@ -216,7 +225,7 @@ async function saveMenuData(data) {
 
     if (kvEnabled) {
         try {
-            await kvT(kv.set('menu', data));
+            await kvT(kv.set(KEY.menu, data));
             console.log('✅ Menu KV ga saqlandi');
         } catch (e) {
             console.error('❌ Menu KV ga saqlash xatosi:', e.message);
@@ -234,13 +243,13 @@ async function saveMenuData(data) {
 async function loadOrdersData(opts) {
     if (kvEnabled) {
         try {
-            const data = await kvT(kv.get('orders'));
+            const data = await kvT(kv.get(KEY.orders));
             if (data) {
                 console.log('✅ Orders KV dan yuklandi');
                 return data;
             }
             const fileData = readFileJSON(ordersDataPath, defaultOrdersData);
-            await kvT(kv.set('orders', fileData));
+            await kvT(kv.set(KEY.orders, fileData));
             return fileData;
         } catch (e) {
             if (opts && opts.strict) throw e;
@@ -257,7 +266,7 @@ async function saveOrdersData(data) {
 
     if (kvEnabled) {
         try {
-            await kvT(kv.set('orders', data));
+            await kvT(kv.set(KEY.orders, data));
         } catch (e) {
             console.error('❌ Orders KV saqlash xatosi:', e.message);
             throw kvWriteError(e);
@@ -273,10 +282,10 @@ const defaultSettings = { adminPasswordHash: null, passwordChangedAt: null };
 async function loadSettings(opts) {
     if (kvEnabled) {
         try {
-            const data = await kvT(kv.get('settings'));
+            const data = await kvT(kv.get(KEY.settings));
             if (data) return data;
             const fileData = readFileJSON(settingsDataPath, defaultSettings);
-            await kvT(kv.set('settings', fileData));
+            await kvT(kv.set(KEY.settings, fileData));
             return fileData;
         } catch (e) {
             if (opts && opts.strict) throw e;
@@ -290,7 +299,7 @@ async function loadSettings(opts) {
 async function saveSettings(data) {
     if (kvEnabled) {
         try {
-            await kvT(kv.set('settings', data));
+            await kvT(kv.set(KEY.settings, data));
         } catch (e) {
             console.error('❌ Settings KV saqlash xatosi:', e.message);
             throw kvWriteError(e);
@@ -307,8 +316,8 @@ async function kvPing() {
     const started = Date.now();
     try {
         const stamp = String(Date.now());
-        await kvT(kv.set('healthcheck', stamp, { ex: 120 }));
-        const back = await kvT(kv.get('healthcheck'));
+        await kvT(kv.set(KEY.health, stamp, { ex: 120 }));
+        const back = await kvT(kv.get(KEY.health));
         if (String(back) !== stamp) throw new Error('yozilgan qiymat qaytib o\'qilmadi');
         return { enabled: true, ok: true, ms: Date.now() - started };
     } catch (e) {

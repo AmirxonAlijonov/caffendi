@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Caffendi</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232a1b14'/><g fill='none' stroke='%23e9b872' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>">
     <script>
         // Register the updated service worker (v3) so it takes over from any older
         // version. The v3 SW explicitly skips /admin and /api/admin routes, so the
@@ -15,7 +15,6 @@
             });
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -646,13 +645,15 @@
         .st-col-label { height: 18px; margin-top: 6px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: visible; text-align: center; }
         @media (max-width: 640px) { .st-hero-v { font-size: 19px; } .st-col-plot { height: 130px; } }
     </style>
+    <link rel="stylesheet" href="admin-theme.css?v=1">
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cf-mark" viewBox="0 0 48 48"><path d="M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z"/><path d="M35 24h2.5a4.5 4.5 0 0 1 0 9H33"/><path d="M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7"/></symbol></svg>
     <!-- Login Page -->
     <div class="login-container" id="loginPage">
         <div class="login-box">
-            <h1>🔐 Admin Panel</h1>
-            <p class="subtitle">Caffendi boshqaruv paneli</p>
+            <h1><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg>Caffendi</h1>
+            <p class="subtitle">Boshqaruv paneli</p>
             <div class="error-message" id="loginError"></div>
             <form id="loginForm">
                 <div class="form-group">
@@ -670,8 +671,8 @@
     <div class="admin-container" id="adminPanel">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="logo">🍴</div>
-                <h2>Admin Panel</h2>
+                <div class="logo"><svg class="cf-mark" aria-hidden="true"><use href="#cf-mark"/></svg></div>
+                <h2>Caffendi</h2>
             </div>
             <ul class="nav-menu">
                 <li><a href="#" class="nav-link active" data-page="dashboard"><span class="icon">📊</span> Dashboard</a></li>
@@ -1016,7 +1017,7 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="admin.js?v=7"></script>
+    <script src="admin.js?v=8"></script>
     <script src="admin-stats.js?v=1"></script>
 </body>
 </html>
