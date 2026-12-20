@@ -145,6 +145,37 @@ async function checkKvStatus() {
     }
 }
 
+async function checkLegacyMenu() {
+    const el = document.getElementById('legacyInfo');
+    const btn = document.getElementById('legacyRestoreBtn');
+    btn.style.display = 'none';
+    el.style.color = 'var(--text-secondary)';
+    el.textContent = '⏳ Tekshirilmoqda...';
+    try {
+        const d = await apiRequest('/api/admin/legacy-menu');
+        if (!d.found) { el.textContent = "Eski bazada menyu topilmadi (tiklash uchun hech narsa yo'q)."; return; }
+        const list = d.categories.map(c => `${c.name || c.id}: ${c.count} ta`).join(' · ');
+        el.textContent = `Eski bazada ${d.total} ta mahsulot topildi. Bo'limlar: ${list || '—'}. Hozirgi menyuda: ${d.current.total} ta mahsulot.`;
+        if (d.total > 0 || d.categories.length > 0) btn.style.display = '';
+    } catch (e) {
+        el.style.color = '#e74c3c';
+        el.textContent = 'Tekshirib bo\'lmadi: ' + e.message;
+    }
+}
+
+async function restoreLegacyMenu() {
+    if (!confirm("Eski bazadagi mahsulotlar hozirgi menyuga qo'shilsinmi? Mavjud narsalar o'chirilmaydi.")) return;
+    try {
+        const d = await apiRequest('/api/admin/legacy-menu/restore', { method: 'POST' });
+        showToast(`Tiklandi: ${d.addedCats} ta bo'lim, ${d.addedItems} ta mahsulot qo'shildi`);
+        document.getElementById('legacyRestoreBtn').style.display = 'none';
+        document.getElementById('legacyInfo').textContent = `✅ Tiklandi: ${d.addedCats} ta bo'lim va ${d.addedItems} ta mahsulot qo'shildi. Menyu bo'limini yangilab ko'ring.`;
+        if (typeof loadMenuPage === 'function') loadMenuPage();
+    } catch (e) {
+        showToast('Tiklab bo\'lmadi: ' + e.message, 'error');
+    }
+}
+
 function togglePw(inputId, btn) {
     const el = document.getElementById(inputId);
     const show = el.type === 'password';

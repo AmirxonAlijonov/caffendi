@@ -330,6 +330,12 @@ function loadBundledMenu() {
     return readFileJSON(menuDataPath, null);
 }
 
+// Eski (umumiy) kalitdagi menyuni o'qish — faqat tiklash uchun. Hech narsa o'zgartirilmaydi.
+async function peekLegacyMenu() {
+    if (!kvEnabled) return null;
+    return (await kvT(kv.get('menu'))) || null;
+}
+
 function loadOrdersFile() { return readFileJSON(ordersDataPath, []); }
 function loadSettingsFile() { return readFileJSON(settingsDataPath, defaultSettings); }
 
@@ -337,6 +343,7 @@ module.exports = {
     loadOrdersFile,
     loadSettingsFile,
     loadBundledMenu,
+    peekLegacyMenu,
     describeKvError,
     kvPing,
     loadSettings,

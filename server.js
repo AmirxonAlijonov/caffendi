@@ -740,6 +740,44 @@ app.get('/api/admin/kv-status', requireAdmin, asyncHandler(async (req, res) => {
 }));
 
 // ============================================
+// ESKI BAZADAN TIKLASH
+// Ilgari ikkala sayt bitta "menu" kalitiga yozgan. Shu yerdan Caffendi mahsulotlarini qaytarib olish mumkin.
+// Tiklash hech narsani o'chirmaydi: faqat hozirgi menyuda yo'q bo'limlar va mahsulotlar qo'shiladi.
+// ============================================
+function summarizeMenu(m) {
+    const cats = Object.entries((m && m.categories) || {}).map(([id, c]) => ({
+        id, name: c && c.name, count: Array.isArray(m.items && m.items[id]) ? m.items[id].length : 0
+    }));
+    return { categories: cats, total: cats.reduce((s, c) => s + c.count, 0) };
+}
+
+app.get('/api/admin/legacy-menu', requireAdmin, asyncHandler(async (req, res) => {
+    const legacy = await storage.peekLegacyMenu();
+    if (!legacy) return res.json({ found: false });
+    const copy = JSON.parse(JSON.stringify(legacy));
+    syncCategoryIds(copy);
+    res.json({ found: true, ...summarizeMenu(copy), current: summarizeMenu(menuData) });
+}));
+
+app.post('/api/admin/legacy-menu/restore', requireAdmin, asyncHandler(async (req, res) => {
+    const legacy = await storage.peekLegacyMenu();
+    if (!legacy) return res.status(404).json({ error: "Eski bazada menyu topilmadi" });
+    const src = JSON.parse(JSON.stringify(legacy));
+    syncCategoryIds(src);
+    let addedCats = 0, addedItems = 0;
+    for (const [cid, cat] of Object.entries(src.categories || {})) {
+        if (!menuData.categories[cid]) { menuData.categories[cid] = cat; addedCats++; }
+        if (!Array.isArray(menuData.items[cid])) menuData.items[cid] = [];
+        const have = new Set(menuData.items[cid].map(i => i.id));
+        for (const it of (src.items && src.items[cid]) || []) {
+            if (!have.has(it.id)) { menuData.items[cid].push(it); have.add(it.id); addedItems++; }
+        }
+    }
+    await storage.saveMenuData(menuData);
+    res.json({ success: true, addedCats, addedItems });
+}));
+
+// ============================================
 // MENU API (Public)
 // ============================================
 

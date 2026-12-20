@@ -882,6 +882,15 @@
                 </div>
 
                 <div class="card" style="margin-top: 20px;">
+                    <h2 style="margin-bottom: 8px;">♻️ Eski ma'lumotni tiklash</h2>
+                    <p id="legacyInfo" style="color: var(--text-secondary); margin-bottom: 14px;">Agar mahsulotlaringiz yo'qolib qolgan bo'lsa, eski umumiy bazadan qaytarib olish mumkin. Hech narsa o'chirilmaydi, faqat yo'q narsalar qo'shiladi.</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary" onclick="checkLegacyMenu()">🔍 Eski bazani ko'rish</button>
+                        <button type="button" class="btn btn-primary" id="legacyRestoreBtn" style="display:none" onclick="restoreLegacyMenu()">♻️ Tiklash</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
                     <h2 style="margin-bottom: 8px;">🔑 Admin paroli</h2>
                     <p id="passwordInfo" style="color: var(--text-secondary); margin-bottom: 16px;">Yuklanmoqda...</p>
                     <div class="form-group">
@@ -1017,7 +1026,7 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="admin.js?v=8"></script>
+    <script src="admin.js?v=9"></script>
     <script src="admin-stats.js?v=1"></script>
 </body>
 </html>
