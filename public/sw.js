@@ -1,6 +1,6 @@
                         // Service Worker - PWA uchun (cache-first strategiyasi)
-const CACHE_NAME = 'caffendi-menu-v28';
-const STATIC_CACHE = 'caffendi-static-v28';
+const CACHE_NAME = 'caffendi-menu-v29';
+const STATIC_CACHE = 'caffendi-static-v29';
 const IMAGE_CACHE = 'caffendi-images-v4';
 const API_CACHE = 'caffendi-api-cache-v6';
 

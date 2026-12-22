@@ -4,17 +4,17 @@
     "description": "Caffendi — onlayn menu va buyurtma",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#2a1b14",
-    "theme_color": "#2a1b14",
+    "background_color": "#1b2a21",
+    "theme_color": "#1b2a21",
     "orientation": "portrait-primary",
     "icons": [
         {
-            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232a1b14'/><g fill='none' stroke='%23e9b872' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>",
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231b2a21'/><g fill='none' stroke='%23d3e48f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>",
             "sizes": "192x192",
             "type": "image/svg+xml"
         },
         {
-            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%232a1b14'/><g fill='none' stroke='%23e9b872' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>",
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%231b2a21'/><g fill='none' stroke='%23d3e48f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(5.3 5.8) scale(.78)'><path d='M9 21h26v6c0 7.2-5.8 13-13 13S9 34.2 9 27z'/><path d='M35 24h2.5a4.5 4.5 0 0 1 0 9H33'/><path d='M17 7c-2.4 2.6 2.4 4.4 0 7M27 6c-2.4 2.6 2.4 4.4 0 7'/></g></svg>",
             "sizes": "512x512",
             "type": "image/svg+xml"
         }
