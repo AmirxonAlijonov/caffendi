@@ -398,7 +398,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/fast_10.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -409,7 +409,7 @@
         "description": "",
         "price": "35,000 so'm",
         "priceValue": 35000,
-        "image": "",
+        "image": "/images/fast_9.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -420,7 +420,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/fast_8.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -431,7 +431,7 @@
         "description": "",
         "price": "30,000 so'm",
         "priceValue": 30000,
-        "image": "",
+        "image": "/images/fast_7.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -442,7 +442,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/fast_1.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -453,7 +453,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/fast_6.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -464,7 +464,7 @@
         "description": "",
         "price": "50,000 so'm",
         "priceValue": 50000,
-        "image": "",
+        "image": "/images/fast_5.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -475,7 +475,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/fast_4.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -497,7 +497,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/fast_2.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -508,7 +508,7 @@
         "description": "",
         "price": "50,000 so'm",
         "priceValue": 50000,
-        "image": "",
+        "image": "/images/fast_3.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -538,7 +538,7 @@
       },
       {
         "id": "pit_2",
-        "title": "Pipperoni",
+        "title": "Pepperoni",
         "description": "",
         "price": "80,000 so'm",
         "priceValue": 80000,
@@ -622,7 +622,7 @@
       },
       {
         "id": "pit_6",
-        "title": "Sezer",
+        "title": "Sezar",
         "description": "",
         "price": "65,000 so'm",
         "priceValue": 65000,
@@ -692,7 +692,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/tort_9.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -703,7 +703,7 @@
         "description": "",
         "price": "60,000 so'm",
         "priceValue": 60000,
-        "image": "",
+        "image": "/images/tort_4.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -714,7 +714,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_5.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -725,7 +725,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_11.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -736,7 +736,7 @@
         "description": "",
         "price": "30,000 so'm",
         "priceValue": 30000,
-        "image": "",
+        "image": "/images/tort_12.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -747,7 +747,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_10.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -769,7 +769,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_6.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -780,7 +780,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_7.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -791,7 +791,7 @@
         "description": "",
         "price": "35,000 so'm",
         "priceValue": 35000,
-        "image": "",
+        "image": "/images/tort_3.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -802,7 +802,7 @@
         "description": "",
         "price": "40,000 so'm",
         "priceValue": 40000,
-        "image": "",
+        "image": "/images/tort_2.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -824,7 +824,7 @@
         "description": "",
         "price": "45,000 so'm",
         "priceValue": 45000,
-        "image": "",
+        "image": "/images/tort_1.jpg",
         "hasSizes": false,
         "hasWeight": false,
         "available": true
@@ -1222,6 +1222,168 @@
       }
     ]
   },
-  "seedVersion": 4,
-  "seedPatches": []
+  "seedVersion": 5,
+  "seedPatches": [
+    {
+      "id": "shi_13",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_1.jpg"
+      }
+    },
+    {
+      "id": "shi_11",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_2.jpg"
+      }
+    },
+    {
+      "id": "shi_10",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_3.jpg"
+      }
+    },
+    {
+      "id": "shi_2",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_4.jpg"
+      }
+    },
+    {
+      "id": "shi_3",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_5.jpg"
+      }
+    },
+    {
+      "id": "shi_8",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_6.jpg"
+      }
+    },
+    {
+      "id": "shi_9",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_7.jpg"
+      }
+    },
+    {
+      "id": "shi_1",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_9.jpg"
+      }
+    },
+    {
+      "id": "shi_6",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_10.jpg"
+      }
+    },
+    {
+      "id": "shi_4",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_11.jpg"
+      }
+    },
+    {
+      "id": "shi_5",
+      "since": 5,
+      "fields": {
+        "image": "/images/tort_12.jpg"
+      }
+    },
+    {
+      "id": "ff_5",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_1.jpg"
+      }
+    },
+    {
+      "id": "ff_10",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_2.jpg"
+      }
+    },
+    {
+      "id": "ff_11",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_3.jpg"
+      }
+    },
+    {
+      "id": "ff_8",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_4.jpg"
+      }
+    },
+    {
+      "id": "ff_7",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_5.jpg"
+      }
+    },
+    {
+      "id": "ff_6",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_6.jpg"
+      }
+    },
+    {
+      "id": "ff_4",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_7.jpg"
+      }
+    },
+    {
+      "id": "ff_3",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_8.jpg"
+      }
+    },
+    {
+      "id": "ff_2",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_9.jpg"
+      }
+    },
+    {
+      "id": "ff_1",
+      "since": 5,
+      "fields": {
+        "image": "/images/fast_10.jpg"
+      }
+    },
+    {
+      "id": "pit_2",
+      "since": 5,
+      "fields": {
+        "title": "Pepperoni"
+      }
+    },
+    {
+      "id": "pit_6",
+      "since": 5,
+      "fields": {
+        "title": "Sezar"
+      }
+    }
+  ]
 }
